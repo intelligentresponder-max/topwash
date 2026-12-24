@@ -74,7 +74,7 @@
     },
     {
       keywords: {
-        de: ["angebot", "aktion", "rabatt", "knaller", "sparen", "gutschein"],
+        de: ["angebot", "aktion", "rabatt", "knaller", "sparen", "gutschein", "waschkarte", "wertkarte", "5er"],
         en: ["offer", "deal", "discount", "promo", "voucher", "save"]
       },
       answer: {
@@ -160,7 +160,12 @@
       var kws = KB[i].keywords[lang];
       var score = 0;
       for (var j = 0; j < kws.length; j++) {
-        if (text.indexOf(kws[j]) !== -1) score++;
+        // Kurze Stichwörter zählen nur am Wortanfang: "bar" soll "bar zahlen" treffen,
+        // aber nicht "erreichbar". Längere dürfen auch mitten im Wort stehen ("Waschpreise").
+        var hit = kws[j].length <= 4
+          ? (" " + text.replace(/[^a-zäöüß0-9€-]+/g, " ")).indexOf(" " + kws[j]) !== -1 || kws[j] === "€" && text.indexOf("€") !== -1
+          : text.indexOf(kws[j]) !== -1;
+        if (hit) score++;
       }
       if (score > bestScore) {
         bestScore = score;
