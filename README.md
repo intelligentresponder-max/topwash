@@ -1274,6 +1274,25 @@ einer neu tatsächlich real und jetzt behoben (Tailwind-CDN), einer im Repo nich
 (651/Trustindex). Das externe Dokument selbst wurde an keiner Stelle als Quelle für Zahlen, Wortlaut oder Umfang
 verwendet — jede Zeile dieses Abschnitts basiert auf einem eigenen `grep`/`git`-Befund gegen den echten `main`.
 
+## Optimierung 24.12.2026: Handy-Menü, Medien, Shop-Termin, Rechtstexte
+Geprüft mit `pruefen.js` aus dem Repo `webseiten-vorlage` (33 Seiten) und im Browser (Handy 375 px, Tablet, Computer).
+- **Handy-Menü auf allen Inhaltsseiten**: Bisher hatte nur `index.html` eines. Neues gemeinsames Skript `nav.js`,
+  schließt auch mit Escape. AGB, Impressum und Datenschutz haben jetzt ebenfalls die Navigation.
+- **Abgelaufener Countdown entfernt**: `blog/online-shop-eroeffnung.html` meldete seit dem 1.10.2026 „Ab sofort
+  verfügbar“, obwohl die Online-Zahlung nicht aktiv ist. Überall jetzt „Termin steht noch nicht fest“.
+- **Abgeschnittene Attribute**: Ein gerades `"` nach „ beendete an 6 Stellen Alt-Texte und Meta-Descriptions mitten im
+  Satz. **Regel:** in HTML-Attributen nur „…“ mit typografischem Schlusszeichen.
+- **Medien**: 2 GIFs → MP4-Schleifen (1,9 MB → 0,6 MB), Standortvideo 1080p → 720p (11,5 MB → 4,8 MB), Shop-Bilder
+  PNG → WebP, zwei große JPG verkleinert. Schleifen stehen still, wenn Bewegung im System abgeschaltet ist.
+- **YouTube-Vorschaubild liegt lokal**: Es wurde bisher beim Seitenaufruf von Google geladen, entgegen `datenschutz.html`.
+- **Rechtstexte**: keine Paragrafen mehr (veralten nicht), WhatsApp und Chat-Assistent im Datenschutz ergänzt.
+- **Chat**: kurze Stichwörter zählen nur am Wortanfang („bar“ traf vorher auch „erreichbar“).
+- **404-Seite**: funktioniert jetzt auch bei falschen Adressen in Unterordnern (`<base>`; bei Domainwechsel anpassen).
+- **Titel und Beschreibungen** auf 60 bzw. 155 Zeichen gekürzt, Tablet-Kopfzeile ohne Überlappung.
+
+**Vom Betreiber zu klären:** Bezieht sich „4,5 / 652 Bewertungen“ auf Frankfurt oder auf alle Standorte? Beides steht
+auf der Seite. Die WhatsApp-Nummer ist noch die Testnummer. ADAC-Note „GUT“ ohne Testjahr und Fundstelle.
+
 ## Deployment
 GitHub Pages: Repository-Einstellungen → Pages → Branch `main`, Root-Verzeichnis. Nach jeder Änderung an
 Tailwind-Klassen in einer Seite oder in `chat.js` vor dem Commit `npm install && npm run build:css` ausführen und

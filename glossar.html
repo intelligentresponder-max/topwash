@@ -47,6 +47,8 @@
 </head>
 <body class="has-mobile-bar">
 
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-brand-700 focus:text-white focus:px-4 focus:py-2">Zum Inhalt springen</a>
+
 <a href="angebote.html" class="site-banner">
   🚗 Unsere beliebtesten Programme entdecken →
 </a>
@@ -70,18 +72,37 @@
         <a href="faq.html">FAQ</a>
         <a href="glossar.html" class="is-active">Glossar</a>
       </nav>
-      <a href="tel:+496047986915" aria-label="TOP WASH anrufen" class="icon-btn icon-btn--brand md:hidden">
+      <div class="flex items-center gap-1 md:hidden">
+        <a href="tel:+496047986915" aria-label="TOP WASH anrufen" class="icon-btn icon-btn--brand">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h.75a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
       </a>
+        <button id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" class="icon-btn -mr-2" aria-label="Menü öffnen">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
       <a href="tel:+496047986915" class="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-brand-800 hover:text-brand-600">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h.75a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
         06047 98 69 15
       </a>
     </div>
+    <nav id="mobileMenu" aria-label="Hauptmenü" class="md:hidden hidden pb-4 flex flex-col gap-3 text-sm font-medium">
+      <a href="angebote.html" class="py-1 text-red-600 font-bold">Angebote 🔥</a>
+      <a href="online-shop.html" class="py-1">Shop</a>
+      <a href="standorte.html" class="py-1">Standorte</a>
+      <a href="preise.html" class="py-1">Preise</a>
+      <a href="index.html#prozess" class="py-1">So funktioniert's</a>
+      <a href="index.html#bewertungen" class="py-1">Bewertungen</a>
+      <a href="blog/die-top-wash-formel.html" class="py-1">Blog</a>
+      <a href="ueber-uns.html" class="py-1">Über uns</a>
+      <a href="umwelt.html" class="py-1">Umwelt</a>
+      <a href="jobs.html" class="py-1">Jobs</a>
+      <a href="faq.html" class="py-1">FAQ</a>
+      <a href="glossar.html" class="py-1" aria-current="page">Glossar</a>
+    </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
   <h1 class="text-4xl font-extrabold text-slate-900">Glossar: Fachbegriffe kurz erklärt</h1>
   <p class="mt-3 text-slate-600 max-w-2xl">Schmirgel-Effekt, Lotus-Glanz, Festbett-Bioreaktor: Rund um Autowäsche, Lackpflege und Wasseraufbereitung fallen immer wieder Fachbegriffe. Hier finden Sie die wichtigsten kurz erklärt – mit Links zu den ausführlichen Beiträgen, wo es einen gibt.</p>
@@ -90,27 +111,27 @@
   <div class="mt-4 space-y-4">
     <div id="schmirgel-effekt" class="scroll-mt-24 rounded-xl border border-slate-200 p-5">
       <h3 class="font-bold text-slate-900">Schmirgel-Effekt</h3>
-      <p class="mt-2 text-sm text-slate-600">Feine, kreisförmige Kratzer im Lack („Swirl Marks"), die entstehen, wenn Sand, Staub oder Streusalz in einem Schwamm oder Lappen wie feines Schleifpapier wirken. TOP WASH begegnet dem mit einer 3-Stufen-Handvorwäsche, bevor überhaupt ein Schwamm zum Einsatz kommt. <a class="text-brand-700 underline" href="blog/schmirgel-effekt-vermeiden.html">Mehr dazu →</a></p>
+      <p class="mt-2 text-sm text-slate-600">Feine, kreisförmige Kratzer im Lack („Swirl Marks“), die entstehen, wenn Sand, Staub oder Streusalz in einem Schwamm oder Lappen wie feines Schleifpapier wirken. TOP WASH begegnet dem mit einer 3-Stufen-Handvorwäsche, bevor überhaupt ein Schwamm zum Einsatz kommt. <a class="text-brand-700 underline" href="blog/schmirgel-effekt-vermeiden.html">Mehr dazu →</a></p>
     </div>
     <div id="lotus-glanz" class="scroll-mt-24 rounded-xl border border-slate-200 p-5">
       <h3 class="font-bold text-slate-900">Lotus-Glanz</h3>
-      <p class="mt-2 text-sm text-slate-600">Eine Lackversiegelung ab dem Programm „Lotus" (18 €), die den namensgebenden Lotus-Effekt nachahmt: Wasser perlt einfach ab, Schmutz haftet spürbar schlechter. <a class="text-brand-700 underline" href="blog/lotus-glanz-poliertrocknung.html">Mehr dazu →</a></p>
+      <p class="mt-2 text-sm text-slate-600">Eine Lackversiegelung ab dem Programm „Lotus“ (18 €), die den namensgebenden Lotus-Effekt nachahmt: Wasser perlt einfach ab, Schmutz haftet spürbar schlechter. <a class="text-brand-700 underline" href="blog/lotus-glanz-poliertrocknung.html">Mehr dazu →</a></p>
     </div>
     <div id="poliertrocknung" class="scroll-mt-24 rounded-xl border border-slate-200 p-5">
       <h3 class="font-bold text-slate-900">Poliertrocknung</h3>
-      <p class="mt-2 text-sm text-slate-600">Ein zusätzlicher Trocknungsschritt ab dem Programm „DAS BESTE" (20 €), der dem Lack nach der doppelten Trocknung einen zusätzlichen Glanzgrad verleiht. <a class="text-brand-700 underline" href="blog/lotus-glanz-poliertrocknung.html">Mehr dazu →</a></p>
+      <p class="mt-2 text-sm text-slate-600">Ein zusätzlicher Trocknungsschritt ab dem Programm „DAS BESTE“ (20 €), der dem Lack nach der doppelten Trocknung einen zusätzlichen Glanzgrad verleiht. <a class="text-brand-700 underline" href="blog/lotus-glanz-poliertrocknung.html">Mehr dazu →</a></p>
     </div>
     <div id="wachs-versiegelung" class="scroll-mt-24 rounded-xl border border-slate-200 p-5">
       <h3 class="font-bold text-slate-900">Wachs-Versiegelung</h3>
-      <p class="mt-2 text-sm text-slate-600">Ein Lackschutz aus Wachs, der ab dem Programm „Komplett" (15 €) enthalten ist. <a class="text-brand-700 underline" href="preise.html">Alle Programme im Vergleich →</a></p>
+      <p class="mt-2 text-sm text-slate-600">Ein Lackschutz aus Wachs, der ab dem Programm „Komplett“ (15 €) enthalten ist. <a class="text-brand-700 underline" href="preise.html">Alle Programme im Vergleich →</a></p>
     </div>
     <div id="unterboden-rostschutz" class="scroll-mt-24 rounded-xl border border-slate-200 p-5">
       <h3 class="font-bold text-slate-900">Unterboden-Rostschutz</h3>
-      <p class="mt-2 text-sm text-slate-600">Eine Schutzbehandlung der Fahrzeugunterseite gegen Korrosion, ebenfalls ab dem Programm „Komplett" enthalten. <a class="text-brand-700 underline" href="preise.html">Alle Programme im Vergleich →</a></p>
+      <p class="mt-2 text-sm text-slate-600">Eine Schutzbehandlung der Fahrzeugunterseite gegen Korrosion, ebenfalls ab dem Programm „Komplett“ enthalten. <a class="text-brand-700 underline" href="preise.html">Alle Programme im Vergleich →</a></p>
     </div>
     <div id="superschaum-waesche" class="scroll-mt-24 rounded-xl border border-slate-200 p-5">
       <h3 class="font-bold text-slate-900">Superschaum-Wäsche</h3>
-      <p class="mt-2 text-sm text-slate-600">Eine zusätzliche, besonders dichte Schaumstufe, die exklusiv im Programm „Superschaum" (23 €) enthalten ist. <a class="text-brand-700 underline" href="preise.html">Alle Programme im Vergleich →</a></p>
+      <p class="mt-2 text-sm text-slate-600">Eine zusätzliche, besonders dichte Schaumstufe, die exklusiv im Programm „Superschaum“ (23 €) enthalten ist. <a class="text-brand-700 underline" href="preise.html">Alle Programme im Vergleich →</a></p>
     </div>
     <div id="klarlackschicht" class="scroll-mt-24 rounded-xl border border-slate-200 p-5">
       <h3 class="font-bold text-slate-900">Klarlackschicht</h3>
@@ -126,7 +147,7 @@
     </div>
     <div id="schlepp-waschanlage" class="scroll-mt-24 rounded-xl border border-slate-200 p-5">
       <h3 class="font-bold text-slate-900">Schlepp-Waschanlage</h3>
-      <p class="mt-2 text-sm text-slate-600">Der Waschanlagentyp, den TOP WASH nutzt: Ein Förderband zieht Ihr Fahrzeug durch die Anlage, dafür müssen die Räder frei rollen können – daher unter anderem Gang raus bzw. Wählhebel auf „N" und Auto Hold deaktivieren. <a class="text-brand-700 underline" href="blog/auto-hold-erklaert.html">Mehr dazu →</a></p>
+      <p class="mt-2 text-sm text-slate-600">Der Waschanlagentyp, den TOP WASH nutzt: Ein Förderband zieht Ihr Fahrzeug durch die Anlage, dafür müssen die Räder frei rollen können – daher unter anderem Gang raus bzw. Wählhebel auf „N“ und Auto Hold deaktivieren. <a class="text-brand-700 underline" href="blog/auto-hold-erklaert.html">Mehr dazu →</a></p>
     </div>
     <div id="sb-waschboxen" class="scroll-mt-24 rounded-xl border border-slate-200 p-5">
       <h3 class="font-bold text-slate-900">SB-Waschboxen</h3>
@@ -174,6 +195,7 @@
 </div>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-<script src="chat.js?v=8" defer></script>
+<script src="nav.js" defer></script>
+<script src="chat.js?v=9" defer></script>
 </body>
 </html>

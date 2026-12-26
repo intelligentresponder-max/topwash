@@ -43,6 +43,7 @@
 @media (min-width: 1024px) { .site-header__container { padding-inline: 2rem; } }
 
 .site-header__bar {
+  gap: 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -65,7 +66,9 @@
   color: var(--slate-500);
   font-weight: 500;
 }
-@media (min-width: 640px) { .site-logo span { display: inline; } }
+/* Zwischen Tablet und breitem Bildschirm braucht das Menü den Platz: Zusatztext nur, wo er passt. */
+@media (min-width: 640px) and (max-width: 767px), (min-width: 1400px) { .site-logo span { display: inline; } }
+.site-logo, .site-nav a, .site-header__bar .btn, .site-header__bar a[href^="tel:"] { white-space: nowrap; flex-shrink: 0; }
 
 /* Animierte Videoschleife als volle Bandbreite unterhalb des Headers
    (Einfahrt/Vorwäsche/Felgenreinigung/Schaumwäsche). Reagiert responsiv auf
