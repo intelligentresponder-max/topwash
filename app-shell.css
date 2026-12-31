@@ -28,5 +28,6 @@
 /* Inhaltsseiten in der App: Rahmen der Website weicht dem der App */
 .in-app .site-banner, .in-app .site-header, .in-app .site-footer, .in-app .mobile-cta-bar { display: none !important; }
 .in-app { scroll-padding-top: 1.5rem; }
+.in-app main h1 { hyphens: auto; overflow-wrap: anywhere; }
 .in-app body, .in-app body.has-mobile-bar { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 @media print { .tw-top, .tw-tabs { display: none !important; } }
