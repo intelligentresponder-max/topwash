@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TOP WASH App – Öffnungszeiten, Programme und Waschplan</title>
+<meta name="description" content="Die TOP WASH App: sehen, welcher der 4 Standorte gerade geöffnet hat, Programme vergleichen, Einfahrt vorbereiten und die nächste Wäsche planen.">
+<meta name="theme-color" content="#004289">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TOP WASH">
+<link rel="canonical" href="https://intelligentresponder-max.github.io/topwash/app.html">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- Symbole: einmal definiert, überall per <use> verwendet -->
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c-3.5 4.5-6 7.8-6 11a6 6 0 0012 0c0-3.2-2.5-6.5-6-11z"/><path d="M9.5 14.500A2.6 2.6 0 0012 17"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 16v-3.500l2.2-.9L7.5 7h8l3 4.6 2.5.9V16h-2M9 16h6M3 16h2"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><path d="M9.5 14.500v-3h5M12.5 9.500l2 2-2 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l1.5 5-2 1.500a12 12 0 006 6l1.5-2 5 1.500v3a2 2 0 01-2.2 2A17 17 0 014 5.2 2 2 0 016 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.5 4.500L19 7.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.500l1.5 1.500L8 5M4 13l1.5 1.500L8 11.500M4 19.500L5.5 21 8 18M11.5 7H20M11.5 13.500H20M11.5 20H20"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7.500h18V11H3zM12 7.500V20M12 7.500C9 7.5 7.5 6.3 7.5 5S10.5 3 12 7.500zM12 7.500c3 0 4.5-1.2 4.5-2.500S13.5 3 12 7.500z"/></symbol>
+  <symbol id="i-size" viewBox="0 0 24 24"><path d="M4 4v16h16M4 20L20 4M14 4h6v6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.500M5 20h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="top-bar">
+    <img src="images/logo-top-wash.png" width="635" height="400" alt="TOP WASH" class="logo">
+    <h1 id="title">Start</h1>
+  </div>
+  <div class="lamellen" id="lamellen" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+  <section id="v-start" class="view" aria-label="Start">
+    <div id="myPlace"></div>
+    <a class="row-link" href="#check">
+      <svg class="i"><use href="#i-list"/></svg>
+      <span><b>Einfahrt vorbereiten</b><small>8 Handgriffe, bevor Sie in die Anlage fahren</small></span>
+    </a>
+    <div id="nextWash"></div>
+    <div id="install" class="install" hidden>
+      <h2><svg class="i"><use href="#i-down"/></svg>Auf den Startbildschirm</h2>
+      <p id="installText">Die App öffnet sich dann direkt vom Startbildschirm und zeigt Zeiten und Preise auch ohne Netz.</p>
+      <button type="button" class="btn" id="installBtn">App installieren</button>
+    </div>
+  </section>
+
+  <section id="v-standorte" class="view" aria-label="Standorte" hidden>
+    <button type="button" class="btn ghost wide" id="geoBtn"><svg class="i"><use href="#i-pin"/></svg>Nach Entfernung sortieren</button>
+    <p class="note" id="geoMsg" role="status"></p>
+    <div id="places"></div>
+  </section>
+
+  <section id="v-programme" class="view" aria-label="Programme" hidden>
+    <img class="photo" src="images/tunnel-anzeige-lotus-pflege.jpg" alt="Leuchtanzeige im Waschtunnel zeigt das laufende Programm Lotus-Pflege">
+    <p class="lead">Jedes Programm enthält alles aus dem vorigen und legt etwas drauf.</p>
+    <ol id="programs" class="ladder"></ol>
+    <p class="note">Preise inkl. MwSt., an allen 4 Standorten. Bar oder Karte. Für Transporter, Vans und größere Fahrzeuge kann ein Aufpreis anfallen – bitte am Terminal fragen. Änderungen und Irrtümer vorbehalten.</p>
+    <a class="row-link" href="gutschein-shop.html">
+      <svg class="i"><use href="#i-gift"/></svg>
+      <span><b>Gutschein zusammenstellen</b><small>Aus 2 bis 99 Waschmarken, zum Verschenken</small></span>
+    </a>
+  </section>
+
+  <section id="v-auto" class="view" aria-label="Mein Auto" hidden>
+    <form id="logForm" class="block">
+      <h2><svg class="i"><use href="#i-drop"/></svg>Wäsche eintragen</h2>
+      <div class="two">
+        <label>Datum<input type="date" id="logDate" required></label>
+        <label>Programm<select id="logProg"></select></label>
+      </div>
+      <label>Standort<select id="logPlace"></select></label>
+      <button class="btn wide" type="submit">Eintragen</button>
+      <p class="note" id="logMsg" role="status"></p>
+    </form>
+
+    <div class="block">
+      <h2><svg class="i"><use href="#i-cal"/></svg>Waschplan</h2>
+      <label>Ich möchte waschen alle<select id="interval"></select></label>
+      <div id="plan"></div>
+    </div>
+
+    <div class="block">
+      <h2><svg class="i"><use href="#i-list"/></svg>Meine Wäschen</h2>
+      <div id="history"></div>
+    </div>
+
+    <form id="sizeForm" class="block">
+      <h2><svg class="i"><use href="#i-size"/></svg>Passt mein Auto?</h2>
+      <p>Maße stehen im Handbuch. Breite inklusive Spiegel, notfalls eingeklappt.</p>
+      <div class="two">
+        <label>Höhe in cm<input type="number" id="carH" inputmode="numeric" min="80" max="400"></label>
+        <label>Breite in cm<input type="number" id="carW" inputmode="numeric" min="100" max="350"></label>
+      </div>
+      <p id="fit" class="fit" role="status"></p>
+      <p class="note">Außerdem: Bodenfreiheit mindestens 7,5 cm, Überhang vorn und hinten höchstens 31,5 cm. Geländewagen mit seitlich abstehendem Reserverad können nicht einfahren.</p>
+    </form>
+
+    <div class="block quiet">
+      <p>Ihre Einträge bleiben auf diesem Gerät. Die App sendet sie nirgendwohin.</p>
+      <button type="button" class="btn ghost" id="wipe">Alle Einträge löschen</button>
+      <p class="links"><a href="index.html">Website</a> <a href="faq.html">FAQ</a> <a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a> <a href="agb.html">AGB</a></p>
+    </div>
+  </section>
+
+  <section id="v-check" class="view" aria-label="Einfahrt vorbereiten" hidden>
+    <p class="lead">Bitte im Stand abhaken, bevor Sie einfahren.</p>
+    <ul id="checks" class="checks"></ul>
+    <p id="checkState" class="fit" role="status"></p>
+    <div class="block drive">
+      <h2><svg class="i"><use href="#i-car"/></svg>In der Anlage</h2>
+      <ul>
+        <li>Gang raus oder Wahlhebel auf „N“</li>
+        <li>Handbremse lösen, „Auto Hold“ aus, nicht bremsen</li>
+        <li>Lenkrad nicht festhalten</li>
+        <li>Motor laufen lassen</li>
+      </ul>
+      <p>Hochglanz-Alufelgen, Folierung, Nachlackierung oder Steinschläge bitte vorher beim Personal melden. Auf Wunsch fährt das Team Ihr Auto durch.</p>
+    </div>
+    <a class="btn wide" href="#auto">Wäsche eintragen</a>
+    <button type="button" class="btn ghost wide" id="resetChecks">Liste zurücksetzen</button>
+  </section>
+
+  <noscript><p class="block">Die App braucht JavaScript. Alle Angaben finden Sie auch auf der <a href="standorte.html">Website</a>.</p></noscript>
+</main>
+
+<nav class="tabs" aria-label="Hauptbereiche">
+  <a href="#start"><svg class="i"><use href="#i-home"/></svg>Start</a>
+  <a href="#standorte"><svg class="i"><use href="#i-pin"/></svg>Standorte</a>
+  <a href="#programme"><svg class="i"><use href="#i-drop"/></svg>Programme</a>
+  <a href="#auto"><svg class="i"><use href="#i-car"/></svg>Mein Auto</a>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
