@@ -12,6 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="tailwind.css">
+<link rel="stylesheet" href="app-shell.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -31,14 +33,24 @@
   <symbol id="i-size" viewBox="0 0 24 24"><path d="M4 4v16h16M4 20L20 4M14 4h6v6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.500M5 20h14"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M4 5h2l2 10h10l2-7H7M9.5 19.5v.1M16.5 19.5v.1"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.5 5.2 5.7.8-4.100 4 1 5.7-5.100-2.7-5.100 2.7 1-5.7-4.100-4 5.7-.8z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 5c0 10-5 14-11 14-2 0-4-1-4-3M5 19c2-4 5-7 9-9"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3.5 2.5-5.5 5.5-5.5s5.5 2 5.5 5.5M15.5 6a3 3 0 010 5.5M17 14c2.2.6 3.5 2.300 3.5 5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4.5 4v-4H4z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 113.5 2.300c-.7.4-1 .8-1 1.7M12 16.5v.1"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 16h6"/></symbol>
 </svg>
 
-<header class="top">
-  <div class="top-bar">
-    <img src="images/logo-top-wash.png" width="635" height="400" alt="TOP WASH" class="logo">
-    <h1 id="title">Start</h1>
+<header class="tw-top">
+  <div class="tw-bar">
+    <img src="images/logo-top-wash.png" width="635" height="400" alt="TOP WASH">
+    <h1 class="tw-title" id="title">Start</h1>
   </div>
-  <div class="lamellen" id="lamellen" aria-hidden="true"></div>
+  <div class="tw-lamellen" id="lamellen" aria-hidden="true"></div>
 </header>
 
 <main id="main">
@@ -50,6 +62,11 @@
       <span><b>Einfahrt vorbereiten</b><small>8 Handgriffe, bevor Sie in die Anlage fahren</small></span>
     </a>
     <div id="nextWash"></div>
+    <div class="block">
+      <h2><svg class="i"><use href="#i-book"/></svg>Aus dem Blog</h2>
+      <ul class="cards" id="startBlog"></ul>
+      <a class="btn ghost" href="#blog">Alle Beiträge</a>
+    </div>
     <div id="install" class="install" hidden>
       <h2><svg class="i"><use href="#i-down"/></svg>Auf den Startbildschirm</h2>
       <p id="installText">Die App öffnet sich dann direkt vom Startbildschirm und zeigt Zeiten und Preise auch ohne Netz.</p>
@@ -63,15 +80,47 @@
     <div id="places"></div>
   </section>
 
-  <section id="v-programme" class="view" aria-label="Programme" hidden>
+  <section id="v-shop" class="view" aria-label="Shop" hidden>
     <img class="photo" src="images/tunnel-anzeige-lotus-pflege.jpg" alt="Leuchtanzeige im Waschtunnel zeigt das laufende Programm Lotus-Pflege">
+    <h2><svg class="i"><use href="#i-drop"/></svg>Waschprogramme</h2>
     <p class="lead">Jedes Programm enthält alles aus dem vorigen und legt etwas drauf.</p>
     <ol id="programs" class="ladder"></ol>
     <p class="note">Preise inkl. MwSt., an allen 4 Standorten. Bar oder Karte. Für Transporter, Vans und größere Fahrzeuge kann ein Aufpreis anfallen – bitte am Terminal fragen. Änderungen und Irrtümer vorbehalten.</p>
-    <a class="row-link" href="gutschein-shop.html">
-      <svg class="i"><use href="#i-gift"/></svg>
-      <span><b>Gutschein zusammenstellen</b><small>Aus 2 bis 99 Waschmarken, zum Verschenken</small></span>
-    </a>
+    <a class="btn ghost" href="preise.html">Alle Leistungen vergleichen</a>
+    <h2><svg class="i"><use href="#i-gift"/></svg>Gutscheine und Karten</h2>
+    <div class="offer">
+      <span class="tag open">Heute bestellbar</span>
+      <h3>Gutschein selbst zusammenstellen</h3>
+      <p>Aus 2 bis 99 Waschmarken, mit Mengenrabatt ab 10 Marken. Bestellt wird per WhatsApp.</p>
+      <a class="btn" href="gutschein-shop.html">Gutschein zusammenstellen</a>
+    </div>
+    <div class="offer">
+      <span class="tag open">Vor Ort erhältlich</span>
+      <h3>5er-Waschkarte Soft-Schaum <span class="price"><s>60 €</s> 48 €</span></h3>
+      <p>Fünfmal waschen, viermal bezahlen. Gilt an allen 4 Standorten.</p>
+    </div>
+    <div class="offer">
+      <span class="tag open">Vor Ort auf Anfrage</span>
+      <h3>Wertkarte und Waschabo</h3>
+      <p>Guthaben in frei wählbarer Höhe oder regelmäßige Wäsche im Abo.</p>
+    </div>
+    <div class="offer">
+      <span class="tag warn">Vorschau</span>
+      <h3>Online-Shop</h3>
+      <p>Online bezahlen geht noch nicht. Die Vorschau zeigt, wie der Kauf ablaufen wird.</p>
+      <a class="btn ghost" href="online-shop.html">Online-Shop ansehen</a>
+    </div>
+    <a class="btn ghost" href="angebote.html">Beliebteste Programme</a>
+  </section>
+
+  <section id="v-blog" class="view" aria-label="Blog" hidden>
+    <div id="blogGroups" class="view"></div>
+  </section>
+
+  <section id="v-mehr" class="view" aria-label="Mehr" hidden>
+    <label>Alles durchsuchen<input type="search" id="search" placeholder="z. B. Felgen, Wasser, Haftung" autocomplete="off"></label>
+    <p class="note" id="searchMsg" role="status"></p>
+    <div id="topics" class="view"></div>
   </section>
 
   <section id="v-auto" class="view" aria-label="Mein Auto" hidden>
@@ -111,7 +160,6 @@
     <div class="block quiet">
       <p>Ihre Einträge bleiben auf diesem Gerät. Die App sendet sie nirgendwohin.</p>
       <button type="button" class="btn ghost" id="wipe">Alle Einträge löschen</button>
-      <p class="links"><a href="index.html">Website</a> <a href="faq.html">FAQ</a> <a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a> <a href="agb.html">AGB</a></p>
     </div>
   </section>
 
@@ -136,13 +184,15 @@
   <noscript><p class="block">Die App braucht JavaScript. Alle Angaben finden Sie auch auf der <a href="standorte.html">Website</a>.</p></noscript>
 </main>
 
-<nav class="tabs" aria-label="Hauptbereiche">
-  <a href="#start"><svg class="i"><use href="#i-home"/></svg>Start</a>
-  <a href="#standorte"><svg class="i"><use href="#i-pin"/></svg>Standorte</a>
-  <a href="#programme"><svg class="i"><use href="#i-drop"/></svg>Programme</a>
-  <a href="#auto"><svg class="i"><use href="#i-car"/></svg>Mein Auto</a>
+<nav class="tw-tabs" aria-label="Hauptbereiche">
+  <a href="#start"><svg class="tw-i"><use href="#i-home"/></svg>Start</a>
+  <a href="#standorte"><svg class="tw-i"><use href="#i-pin"/></svg>Standorte</a>
+  <a href="#shop"><svg class="tw-i"><use href="#i-cart"/></svg>Shop</a>
+  <a href="#auto"><svg class="tw-i"><use href="#i-car"/></svg>Mein Auto</a>
+  <a href="#mehr"><svg class="tw-i"><use href="#i-grid"/></svg>Mehr</a>
 </nav>
 
 <script src="app.js"></script>
+<script src="chat.js?v=9" defer></script>
 </body>
 </html>

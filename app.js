@@ -27,9 +27,58 @@
     ["Schiebedach zu"],
     ["Außenspiegel einklappen", "Bei Bedarf"]
   ];
+  // Blog: [Datei, Titel, Kurztext, Vorschaubild]
+  var BLOG = [
+    ["Vor der Wäsche", [
+      ["12-regeln-waschanlage-frankfurt", "12 Regeln für die Waschanlage", "Was vor der Einfahrt zu tun ist", "regeln"],
+      ["12-game-changer-waschanlage", "12 Game Changer in der Waschanlage", "Kleine Handgriffe gegen Schäden", "gamechanger"],
+      ["auto-hold-erklaert", "Auto Hold vorher ausschalten", "Was die Funktion macht und wo Sie sie finden", "autohold"]]],
+    ["Lack und Pflege", [
+      ["schmirgel-effekt-vermeiden", "So vermeiden Sie den Schmirgel-Effekt", "Warum die Handvorwäsche den Lack schützt", "schmirgel"],
+      ["baumharz-vogelkot-entfernen", "Baumharz und Vogelkot entfernen", "Warum Sie damit nicht warten sollten", "baumharz"],
+      ["lotus-glanz-poliertrocknung", "Lotus-Glanz und Poliertrocknung", "Was die Versiegelung am Ende bringt", "lotus"],
+      ["glanz-werterhalt-autopflege", "Glanz und Werterhalt", "Der ganze Ablauf der Wäsche", "glanz"],
+      ["beste-autowaesche-im-vergleich", "Was ist die beste Autowäsche?", "Handwäsche, SB-Box und Waschstraße im Vergleich", "beste"]]],
+    ["Bei TOP WASH", [
+      ["die-top-wash-formel", "Die Top Wash Formel", "Handarbeit und Technik im Zusammenspiel", "formel"],
+      ["hr-testsieger-2016", "hr-Testsieger 2016", "Was getestet wurde und warum TOP WASH gewann", "testsieger"],
+      ["sb-waschplaetze-bad-nauheim", "SB-Waschboxen in Bad Nauheim", "Selbst nacharbeiten, überdacht", "sb"],
+      ["wasseraufbereitung-nachhaltigkeit-top-wash", "Wasseraufbereitung", "Brauchwasser und Regenwasser in der Anlage", "wasser"],
+      ["whatsapp-bestellung-erklaert", "Bestellen per WhatsApp", "Der Gutschein-Konfigurator Schritt für Schritt", "felge"],
+      ["online-shop-eroeffnung", "Der Online-Shop kommt", "Wertkarten und Waschabos bald online", "video"]]]
+  ];
+  // Alle übrigen Seiten: [Adresse, Titel, Kurztext, Symbol, zusätzliche Suchwörter]
+  var TOPICS = [
+    ["Hilfe und Wissen", [
+      ["#blog", "Blog", "14 Beiträge rund um Wäsche und Lack", "book", "artikel tipps"],
+      ["faq.html", "Häufige Fragen", "Ablauf, Haftung, Bezahlung, Fahrzeuge", "help", "faq schaden wartezeit cabrio karte bar"],
+      ["glossar.html", "Glossar", "Fachbegriffe kurz erklärt", "list", "begriffe bioreaktor"],
+      ["#check", "Einfahrt vorbereiten", "Checkliste vor der Anlage", "check", "antenne spiegel wischer regensensor"],
+      ["#frage", "Frage stellen", "Der Assistent antwortet auf Deutsch und Englisch", "chat", "chat hilfe english"]]],
+    ["TOP WASH kennenlernen", [
+      ["index.html#prozess", "So läuft die Wäsche", "Handvorwäsche, Textilwäsche, Trocknung", "drop", "ablauf stufen felgen"],
+      ["index.html#video", "Video aus Neu-Isenburg", "Einmal durch die Waschstraße", "play", "film youtube"],
+      ["index.html#bewertungen", "Bewertungen", "Google, ADAC-Test und hr-Test", "star", "sterne rezension testsieger"],
+      ["ueber-uns.html", "Über uns", "Bilder aus den Waschstraßen", "team", "firma galerie fotos"],
+      ["umwelt.html", "Umwelt", "So wird das Waschwasser aufbereitet", "leaf", "wasser nachhaltig bio"],
+      ["jobs.html", "Jobs", "Mitarbeit in der Waschstraße", "team", "arbeit bewerbung stelle karriere"]]],
+    ["Kaufen", [
+      ["#shop", "Programme und Preise", "5 Waschprogramme ab 12 €", "drop", "kosten unterboden wachs"],
+      ["gutschein-shop.html", "Gutschein", "Selbst zusammenstellen und verschenken", "gift", "geschenk rabatt whatsapp marken"],
+      ["online-shop.html", "Online-Shop", "Vorschau auf den Online-Kauf", "cart", "wertkarte abo waschkarte"],
+      ["angebote.html", "Beliebteste Programme", "Lotus, Superschaum, 5er-Waschkarte", "star", "angebot aktion"]]],
+    ["Rechtliches", [
+      ["impressum.html", "Impressum", "Kontakt und Anbieter", "doc", "adresse mail"],
+      ["datenschutz.html", "Datenschutz", "Was mit Ihren Daten passiert", "doc", ""],
+      ["agb.html", "AGB", "Mitwirkung, Haftung, Reklamation", "doc", "schaden"],
+      ["index.html?web", "Zur normalen Website", "App-Ansicht verlassen", "home", "homepage"]]]
+  ];
   var DAYS = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-  var TITLES = { start: "Start", standorte: "Standorte", programme: "Programme", auto: "Mein Auto", check: "Einfahrt" };
+  var TITLES = { start: "Start", standorte: "Standorte", shop: "Shop", blog: "Blog", mehr: "Mehr", auto: "Mein Auto", check: "Einfahrt" };
   var KEY = "topwashApp";
+
+  // Merkt sich für diesen Tab: Inhaltsseiten im App-Rahmen zeigen (app-shell.js)
+  try { sessionStorage.setItem("topwashInApp", "1"); } catch (e) { /* gesperrt */ }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
@@ -114,7 +163,7 @@
     out += main ? '<a class="plain" href="#standorte">Anderen Standort wählen</a>'
       : p.id === state.place ? "<p><b>Ihr Standort auf der Startseite</b></p>"
       : '<button type="button" class="plain" data-fav="' + p.id + '">Als meinen Standort merken</button>';
-    return out + "</article>";
+    return out + '<br><a class="plain" href="standorte/' + p.id + '.html">Details und Bewertungen</a></article>';
   }
   function drawPlaces() {
     $("myPlace").innerHTML = placeCard(placeById(state.place), true);
@@ -145,6 +194,44 @@
   $("programs").innerHTML = PROGRAMS.map(function (p) {
     return '<li style="--step:' + p.step + '"><h2>' + p.name + ' <span class="price">' + euro(p.price) + "</span></h2><ul>" + p.adds.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul></li>";
   }).join("");
+
+  /* ---- Blog und Themen ---- */
+  function blogCard(b) {
+    return '<li><a class="card" href="blog/' + b[0] + '.html"><img src="images/app/thumbs/' + b[3] + '.webp" width="264" height="198" alt="" loading="lazy"><span><b>' + b[1] + "</b><small>" + b[2] + "</small></span></a></li>";
+  }
+  function topicItem(t) {
+    return '<li><a class="item" href="' + t[0] + '">' + icon(t[3]) + "<span><b>" + t[1] + "</b><small>" + t[2] + "</small></span></a></li>";
+  }
+  var HEAD = { "Vor der Wäsche": "list", "Lack und Pflege": "drop", "Bei TOP WASH": "star", "Hilfe und Wissen": "help", "TOP WASH kennenlernen": "team", "Kaufen": "cart", "Rechtliches": "doc" };
+  function group(name, inner) { return "<div class=\"block\"><h2>" + icon(HEAD[name] || "book") + name + "</h2>" + inner + "</div>"; }
+  $("blogGroups").innerHTML = BLOG.map(function (g) { return group(g[0], '<ul class="cards">' + g[1].map(blogCard).join("") + "</ul>"); }).join("");
+  $("startBlog").innerHTML = BLOG.map(function (g) { return blogCard(g[1][0]); }).join("");
+  function drawTopics() {
+    var words = $("search").value.toLowerCase().split(/\s+/).filter(Boolean), hits = 0;
+    function fits(x) {
+      var text = x.join(" ").toLowerCase(), ok = words.every(function (w) { return text.indexOf(w) > -1; });
+      if (ok) hits++;
+      return ok;
+    }
+    var html = TOPICS.map(function (g) {
+      var list = g[1].filter(fits);
+      return list.length ? group(g[0], '<ul class="list">' + list.map(topicItem).join("") + "</ul>") : "";
+    }).join("");
+    if (words.length) {
+      var posts = [].concat.apply([], BLOG.map(function (g) { return g[1]; })).filter(fits);
+      if (posts.length) html += group("Blog", '<ul class="cards">' + posts.map(blogCard).join("") + "</ul>");
+    }
+    $("topics").innerHTML = html;
+    $("searchMsg").textContent = !words.length ? "" : hits ? hits + " Treffer" : "Nichts gefunden. Der Assistent unten rechts hilft vielleicht weiter.";
+  }
+  $("search").addEventListener("input", drawTopics);
+  $("topics").addEventListener("click", function (e) {
+    if (!e.target.closest('a[href="#frage"]')) return;
+    e.preventDefault();
+    var open = $("topwash-chat-toggle");
+    if (open) open.click();
+  });
+  drawTopics();
 
   /* ---- Mein Auto ---- */
   $("logProg").innerHTML = PROGRAMS.map(function (p) { return "<option>" + p.name + "</option>"; }).join("");
@@ -232,13 +319,16 @@
   $("lamellen").innerHTML = new Array(27).join("<i></i>");
   function show() {
     var v = location.hash.slice(1);
+    if (v === "programme") v = "shop"; // alte Adresse
     if (!TITLES[v]) v = "start";
     Object.keys(TITLES).forEach(function (k) { $("v-" + k).hidden = k !== v; });
     $("title").textContent = TITLES[v];
-    document.querySelectorAll(".tabs a").forEach(function (a) {
-      if (a.hash === "#" + (v === "check" ? "start" : v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    document.querySelectorAll(".tw-tabs a").forEach(function (a) {
+      if (a.hash === "#" + (v === "check" ? "start" : v === "blog" ? "mehr" : v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    var l = $("lamellen"); l.classList.remove("sway"); void l.offsetWidth; l.classList.add("sway");
+    var chat = $("topwash-chat-close"), panel = $("topwash-chat-panel");
+    if (chat && panel && !panel.hidden) chat.click();
+    var l = $("lamellen"); l.classList.remove("tw-sway"); void l.offsetWidth; l.classList.add("tw-sway");
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", show);
