@@ -6,6 +6,8 @@
 .tw-bar img { height: 2.4rem; width: auto; filter: brightness(0) invert(1); }
 .tw-title { font: 600 1.4rem/1.2 Oswald, "Arial Narrow", sans-serif; margin: 0 0 0 auto; }
 .tw-back { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: 0 0 0 -.6rem; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+.tw-share { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: 0 -.6rem 0 0; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+.tw-toast { position: fixed; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; margin: 0; background: #082e4a; color: #fff; padding: .7rem 1.1rem; border-radius: .6rem; font: 600 1rem/1.4 system-ui, sans-serif; max-width: 90vw; overflow-wrap: anywhere; }
 .tw-i { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tw-lamellen { display: flex; height: 1.25rem; pointer-events: none; }
 .tw-lamellen i { flex: 1; background: #004289; border-radius: 0 0 5px 5px; transform-origin: top; }
@@ -21,7 +23,7 @@
 .tw-tabs { position: fixed; inset: auto 0 0; z-index: 45; display: flex; background: #fff; border-top: 1px solid #cbdce8; padding-bottom: env(safe-area-inset-bottom); }
 .tw-tabs a { flex: 1; min-width: 0; display: grid; justify-items: center; gap: .1rem; padding: .55rem 0 .5rem; color: #4b6376; font: 600 .8rem/1.5 system-ui, -apple-system, Roboto, sans-serif; text-decoration: none; border-top: 3px solid transparent; }
 .tw-tabs a[aria-current] { color: #004289; border-top-color: #004289; }
-.tw-tabs a:focus-visible, .tw-back:focus-visible { outline: 3px solid #2fb9ff; outline-offset: -3px; }
+.tw-tabs a:focus-visible, .tw-back:focus-visible, .tw-share:focus-visible { outline: 3px solid #2fb9ff; outline-offset: -3px; }
 
 /* Inhaltsseiten in der App: Rahmen der Website weicht dem der App */
 .in-app .site-banner, .in-app .site-header, .in-app .site-footer, .in-app .mobile-cta-bar { display: none !important; }

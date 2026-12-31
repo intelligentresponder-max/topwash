@@ -36,11 +36,13 @@
   document.addEventListener("DOMContentLoaded", function () {
     var top = document.createElement("div"), tabs = document.createElement("nav");
     top.className = "tw-top";
-    top.innerHTML = '<div class="tw-bar"><button type="button" class="tw-back" aria-label="Zurück">' + icon("M15 5l-7 7 7 7") + '</button><a href="' + base + 'app.html"><img src="' + base + 'images/logo-top-wash.png" width="635" height="400" alt="Zur App-Startseite"></a><p class="tw-title">' + title + '</p></div><div class="tw-lamellen" aria-hidden="true">' + new Array(27).join("<i></i>") + "</div>";
+    top.innerHTML = '<div class="tw-bar"><button type="button" class="tw-back" aria-label="Zurück">' + icon("M15 5l-7 7 7 7") + '</button><a href="' + base + 'app.html"><img src="' + base + 'images/logo-top-wash.png" width="635" height="400" alt="Zur App-Startseite"></a><p class="tw-title">' + title + '</p><button type="button" class="tw-share" aria-label="Seite teilen">' + icon("M12 15V4M8 7.5l4-4 4 4M7 11H5v9h14v-9h-2") + '</button></div><div class="tw-lamellen" aria-hidden="true">' + new Array(27).join("<i></i>") + "</div>";
     tabs.className = "tw-tabs"; tabs.setAttribute("aria-label", "App-Bereiche");
     tabs.innerHTML = Object.keys(LABELS).map(function (k) { return '<a href="' + base + "app.html#" + k + '"' + (k === tab ? ' aria-current="true"' : "") + ">" + icon(ICONS[k]) + LABELS[k] + "</a>"; }).join("");
     document.body.insertBefore(top, document.body.firstChild);
     document.body.appendChild(tabs);
+    var share = document.createElement("script");
+    share.src = base + "app-share.js"; document.body.appendChild(share);
     top.querySelector(".tw-back").addEventListener("click", function () {
       if (document.referrer.indexOf(base) === 0 && history.length > 1) history.back();
       else location.href = base + "app.html#" + (title === "Blog" ? "blog" : tab);

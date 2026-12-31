@@ -1310,6 +1310,7 @@ Installierbare Web-App (PWA) unter `app.html`, ohne Framework, ohne Build-Schrit
   ein Vorschaubild (264×198, WebP) in `images/app/thumbs/` ablegen.
 - **App-Rahmen**: `app-shell.js` ersetzt auf Inhaltsseiten Kopf und Fuß der Website durch App-Kopf und Tab-Leiste, aber nur,
   wenn man aus der App kommt oder sie installiert hat. `index.html?web` verlässt die App-Ansicht.
+- **Teilen**: `app-share.js` öffnet das Teilen-Menü des Handys, sonst wird der Link kopiert.
 - **Standorte / Programme**: Daten stehen oben in `app.js` (`PLACES`, `PROGRAMS`). **Ändern sich Zeiten oder Preise, dort
   und auf `standorte/*.html` bzw. `preise.html` pflegen.**
 - **Mein Auto**: Wäschen, Waschplan mit Kalender-Eintrag, Maß-Prüfung (205 cm Höhe, 200 cm Breite). Alles nur in `localStorage`.
