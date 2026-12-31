@@ -16,6 +16,7 @@ Statische Website (Jamstack, GitHub-Pages-tauglich) für TOPWASH – textile Aut
 |---|---|
 | `index.html` | Startseite: Hero, Standort-Schnellauswahl, Prozess, Preisübersicht, Hinweise, FAQ-Auszug |
 | `angebote.html` | Lead-Landingpage mit den 3 beliebtesten Programmen (Lotus-Wäsche, Superschaum-Wäsche, 5er-Waschkarte) zu regulären Preisen |
+| `app.html` (+ `app.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `images/app/`) | Installierbare Handy-App (PWA), siehe „TOP WASH App“ ganz unten |
 | `standorte.html` | Standort-Übersicht (Kurzkarten), verlinkt auf die 4 Standort-Einzelseiten |
 | `standorte/bad-nauheim.html`, `standorte/eschborn.html`, `standorte/neu-isenburg.html`, `standorte/frankfurt.html` | Eigenständige Standort-Seiten: Adresse, Öffnungszeiten, Route, Karte, standorteigener Google-Bewertungslink, eigenes `<title>`/Meta/Canonical + `AutoWash`-JSON-LD (lokales SEO) |
 | `preise.html` | Vollständiger Vergleich der 5 Waschprogramme |
@@ -1298,3 +1299,15 @@ GitHub Pages: Repository-Einstellungen → Pages → Branch `main`, Root-Verzeic
 Tailwind-Klassen in einer Seite oder in `chat.js` vor dem Commit `npm install && npm run build:css` ausführen und
 das aktualisierte `tailwind.css` mitcommitten — es ist die einzige zur Laufzeit ausgelieferte CSS-Quelle für
 Utility-Klassen, es gibt keinen CDN-Fallback mehr.
+
+## TOP WASH App (01.01.2027)
+Installierbare Web-App (PWA) unter `app.html`, ohne Framework, ohne Build-Schritt, ohne Server.
+
+- **Start**: eigener Standort mit Live-Status, Route, Anruf. An hessischen Feiertagen steht dort „bitte telefonisch fragen“,
+  weil Feiertagszeiten nicht vom Betreiber bestätigt sind.
+- **Standorte / Programme**: Daten stehen oben in `app.js` (`PLACES`, `PROGRAMS`). **Ändern sich Zeiten oder Preise, dort
+  und auf `standorte/*.html` bzw. `preise.html` pflegen.**
+- **Mein Auto**: Wäschen, Waschplan mit Kalender-Eintrag, Maß-Prüfung (205 cm Höhe, 200 cm Breite). Alles nur in `localStorage`.
+- **Einfahrt**: Checkliste nach `index.html#vor-der-einfahrt`.
+- **Offline**: `sw.js` lädt erst aus dem Netz, dann aus dem Speicher. Kommen App-Dateien dazu, dort `FILES` ergänzen und `CACHE` hochzählen.
+- **Bewusst nicht drin**: Online-Zahlung (Shop noch nicht aktiv), digitale Treuekarte (kein bestätigtes Angebot), Push-Nachrichten (bräuchten einen Server).

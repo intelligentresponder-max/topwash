@@ -1,0 +1,26 @@
+{
+  "id": "/topwash/app.html",
+  "name": "TOP WASH Autowasch Spezialisten",
+  "short_name": "TOP WASH",
+  "description": "Öffnungszeiten der 4 Standorte, Waschprogramme, Einfahrt-Checkliste und Waschplan.",
+  "lang": "de",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff6fb",
+  "theme_color": "#004289",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    { "src": "images/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "images/app/ansicht-start.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Startseite mit Öffnungszeiten" },
+    { "src": "images/app/ansicht-programme.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Die fünf Waschprogramme" }
+  ],
+  "shortcuts": [
+    { "name": "Einfahrt vorbereiten", "url": "app.html#check" },
+    { "name": "Wäsche eintragen", "url": "app.html#auto" }
+  ]
+}
