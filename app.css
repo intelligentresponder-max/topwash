@@ -1,6 +1,4 @@
 /* TOP WASH App – eigenes, kleines Stylesheet. Farben aus dem Logo und aus theme.css. */
-@font-face { font-family: Oswald; font-weight: 600; font-display: swap; src: url(fonts/oswald-latin-600-normal.woff2) format("woff2"); }
-
 :root {
   color-scheme: light;
   --logo: #004289;
@@ -21,7 +19,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--foam); color: var(--ink); font: 1rem/1.5 system-ui, -apple-system, Roboto, "Segoe UI", sans-serif; padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+body { margin: 0; background: var(--foam); color: var(--ink); font: 1rem/1.5 system-ui, -apple-system, Roboto, "Segoe UI", sans-serif; padding-bottom: calc(9.5rem + env(safe-area-inset-bottom)); }
 .sprite { position: absolute; width: 0; height: 0; }
 .i { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.2; margin: 0; }
@@ -29,23 +27,6 @@ h2 { font-size: 1.3rem; display: flex; align-items: center; gap: .5rem; color: v
 p { margin: .5rem 0; }
 a { color: var(--mid); }
 :focus-visible { outline: 3px solid var(--light); outline-offset: 2px; }
-
-/* Kopf mit Textil-Lamellen, wie an der Einfahrt */
-.top { position: sticky; top: 0; z-index: 5; }
-.top-bar { background: var(--logo); color: #fff; padding: calc(.6rem + env(safe-area-inset-top)) 1rem .5rem; display: flex; align-items: center; gap: 1rem; }
-.logo { height: 2.4rem; width: auto; filter: brightness(0) invert(1); }
-.top h1 { font-size: 1.4rem; margin-left: auto; }
-.lamellen { display: flex; height: 1.25rem; pointer-events: none; }
-.lamellen i { flex: 1; background: var(--logo); border-radius: 0 0 5px 5px; transform-origin: top; }
-.lamellen i:nth-child(3n+1) { background: #0a529f; height: 78%; }
-.lamellen i:nth-child(4n+2) { background: var(--mid); height: 100%; }
-.lamellen i:nth-child(5n+3) { background: #00356f; height: 62%; }
-@media (prefers-reduced-motion: no-preference) {
-  .sway i { animation: sway .7s ease-out; }
-  .sway i:nth-child(odd) { animation-delay: .06s; }
-  .sway i:nth-child(3n) { animation-delay: .12s; }
-}
-@keyframes sway { 30% { transform: skewX(14deg) scaleY(.8); } 65% { transform: skewX(-7deg); } }
 
 main { max-width: 34rem; margin: 0 auto; padding: .75rem 1rem 1rem; }
 .view { display: grid; gap: 1rem; }
@@ -120,7 +101,19 @@ input, select { width: 100%; min-width: 0; min-height: 3rem; padding: .5rem .7re
 .checks small { display: block; font-weight: 400; color: var(--soft); }
 .drive ul { margin: 0; padding-left: 1.25rem; }
 
-/* Tab-Leiste */
-.tabs { position: fixed; inset: auto 0 0; z-index: 6; display: flex; background: #fff; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-.tabs a { flex: 1; min-width: 0; display: grid; justify-items: center; gap: .1rem; padding: .55rem 0 .5rem; color: var(--soft); font-size: .8rem; font-weight: 600; text-decoration: none; border-top: 3px solid transparent; }
-.tabs a[aria-current] { color: var(--logo); border-top-color: var(--logo); }
+/* Shop, Blog und Themenlisten */
+.cards { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.card { display: grid; grid-template-columns: 6.5rem 1fr; gap: .9rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; color: var(--ink); text-decoration: none; min-height: 5.5rem; }
+.card img { width: 100%; height: 100%; min-height: 5.5rem; object-fit: cover; display: block; }
+.card span { padding: .6rem .8rem .6rem 0; min-width: 0; }
+.card b, .item b { display: block; line-height: 1.3; }
+.card small, .item small { display: block; font-size: .9rem; line-height: 1.4; color: var(--soft); margin-top: .15rem; }
+.list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+.list li + li { border-top: 1px solid var(--line); }
+.item { display: flex; align-items: center; gap: .9rem; padding: .75rem 1rem; min-height: 3.5rem; color: var(--ink); text-decoration: none; }
+.item .i { color: var(--logo); }
+.offer { background: #fff; border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; display: grid; gap: .6rem; }
+.offer p { margin: 0; }
+.offer h3 { font-size: 1.2rem; color: var(--logo); display: flex; justify-content: space-between; gap: .75rem; }
+.offer s { color: var(--soft); font-size: 1rem; }
+.tag { justify-self: start; font-size: .875rem; font-weight: 700; padding: .15rem .55rem; border-radius: .3rem; }
