@@ -64,6 +64,7 @@
       ["umwelt.html", "Umwelt", "So wird das Waschwasser aufbereitet", "leaf", "wasser nachhaltig bio"],
       ["jobs.html", "Jobs", "Mitarbeit in der Waschstraße", "team", "arbeit bewerbung stelle karriere"]]],
     ["Kaufen", [
+      ["#bezahlen", "In der Schlange bezahlen", "Ablauf mit QR-Code, als Vorschau", "car", "kasse zahlen handy scannen apple google pay karte"],
       ["#shop", "Programme und Preise", "5 Waschprogramme ab 12 €", "drop", "kosten unterboden wachs"],
       ["gutschein-shop.html", "Gutschein", "Selbst zusammenstellen, als Vorschau", "gift", "geschenk rabatt whatsapp marken"],
       ["online-shop.html", "Online-Shop", "Vorschau auf den Online-Kauf", "cart", "wertkarte abo waschkarte"],
@@ -75,7 +76,7 @@
       ["index.html?web", "Zur normalen Website", "App-Ansicht verlassen", "home", "homepage"]]]
   ];
   var DAYS = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-  var TITLES = { start: "Start", standorte: "Standorte", shop: "Shop", blog: "Blog", mehr: "Mehr", auto: "Mein Auto", check: "Einfahrt", umfrage: "Umfrage" };
+  var TITLES = { start: "Start", standorte: "Standorte", shop: "Shop", blog: "Blog", mehr: "Mehr", auto: "Mein Auto", check: "Einfahrt", umfrage: "Umfrage", bezahlen: "Bezahlen" };
   var KEY = "topwashApp";
 
   // Merkt sich für diesen Tab: Inhaltsseiten im App-Rahmen zeigen (app-shell.js)
@@ -371,6 +372,37 @@
     hit.onerror = function () { fail("Das Senden hat nicht geklappt. Bitte Internet oder Werbeblocker prüfen und noch einmal senden."); };
   });
 
+  /* ---- Bezahlen per QR-Code: NUR VORSCHAU. Es fließt kein Geld, der Code ist ein Muster.
+     Für den echten Betrieb siehe README, Abschnitt „Bezahlen per QR-Code“. ---- */
+  $("payPlace").innerHTML = PLACES.map(function (p) { return '<option value="' + p.id + '">' + p.name + "</option>"; }).join("");
+  // Schild je Standort: app.html?von=bezahlen-eschborn#bezahlen wählt den Standort vor
+  var payFrom = /^bezahlen-(.+)$/.exec(window.topwashVon || "");
+  $("payPlace").value = placeById(payFrom ? payFrom[1] : state.place).id;
+  $("payProg").innerHTML = choices("prog", PROGRAMS.map(function (p, i) { return [i, p.name + '<small class="price">' + euro(p.price) + "</small>"]; }));
+  function loadQr(done, fail) {
+    if (window.qrcode) return done();
+    var s = document.createElement("script");
+    s.src = "qrcode.js"; s.onload = done; s.onerror = fail;
+    document.head.appendChild(s);
+  }
+  $("payForm").addEventListener("change", function () { $("payCode").hidden = true; });
+  $("payForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = Number(this.querySelector('[name="prog"]:checked').value), p = PROGRAMS[n], place = placeById($("payPlace").value), box = $("payCode");
+    loadQr(function () {
+      var url = new URL("kasse.html", location.href.split(/[?#]/)[0]).href + "#" + place.id + "/" + n;
+      var q = window.qrcode(0, "M");
+      q.addData(url); q.make();
+      box.innerHTML = '<span class="tag warn">Muster, nicht bezahlt</span><h2>Ihr Wasch-Code</h2><div class="qr" role="img" aria-label="Muster-QR-Code für die Kasse">' + q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }) +
+        "</div><p><b>" + p.name + ", " + euro(p.price) + "</b><br>TOP WASH " + place.name + '</p><p class="note">Scannen Sie den Code mit einem zweiten Handy. Dann sehen Sie, was das Team an der Kasse sieht.</p><a class="btn ghost wide" href="' + esc(url) + '">Kassen-Ansicht öffnen</a>';
+      box.hidden = false;
+      box.scrollIntoView({ block: "center" });
+    }, function () {
+      box.innerHTML = "<p>Der Code ließ sich nicht laden. Bitte Internet prüfen und noch einmal versuchen.</p>";
+      box.hidden = false;
+    });
+  });
+
   /* ---- Navigation per Adresse, damit die Zurück-Taste funktioniert ---- */
   $("lamellen").innerHTML = new Array(27).join("<i></i>");
   function show() {
@@ -380,7 +412,7 @@
     Object.keys(TITLES).forEach(function (k) { $("v-" + k).hidden = k !== v; });
     $("title").textContent = TITLES[v];
     document.querySelectorAll(".tw-tabs a").forEach(function (a) {
-      if (a.hash === "#" + (v === "check" || v === "umfrage" ? "start" : v === "blog" ? "mehr" : v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      if (a.hash === "#" + (v === "check" || v === "umfrage" ? "start" : v === "blog" ? "mehr" : v === "bezahlen" ? "shop" : v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     var chat = $("topwash-chat-close"), panel = $("topwash-chat-panel");
     if (chat && panel && !panel.hidden) chat.click();

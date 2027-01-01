@@ -144,3 +144,18 @@ fieldset input { width: 1.4rem; height: 1.4rem; min-height: 0; flex: none; margi
 
 /* Programm-Berater: empfohlenes Programm in der Liste */
 .ladder > .pick { background: var(--open-bg); }
+
+/* Bezahlen per QR-Code und Kassen-Ansicht */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: stufe; display: grid; gap: .6rem; }
+.steps li { counter-increment: stufe; position: relative; padding-left: 2.4rem; min-height: 1.7rem; }
+.steps li::before { content: counter(stufe); position: absolute; left: 0; top: 0; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--logo); color: #fff; font-weight: 700; display: grid; place-items: center; }
+fieldset label span { flex: 1; display: flex; justify-content: space-between; gap: .75rem; }
+fieldset label .price { font-size: 1rem; white-space: nowrap; }
+.ticket { background: #fff; border: 2px solid var(--logo); border-radius: .75rem; padding: 1rem; display: grid; gap: .75rem; justify-items: center; text-align: center; }
+.ticket p { margin: 0; }
+.ticket .tag { justify-self: center; }
+.qr { width: min(100%, 16rem); }
+.qr svg { display: block; width: 100%; height: auto; }
+.till { border-radius: .75rem; padding: 1.25rem 1rem; text-align: center; display: grid; gap: .5rem; }
+.till h2 { justify-content: center; font-size: 1.8rem; color: inherit; }
+.till p { margin: 0; }

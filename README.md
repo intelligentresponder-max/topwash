@@ -1328,6 +1328,12 @@ Sitemap, `noindex`. Werbezahlen zu Google und Groupon wurden am 01.01.2027 abger
 Bestellungen per WhatsApp sind gesperrt, bis TOP WASH eine geschäftliche Nummer nennt. **Freischalten:** in `bestellung.js` bei
 `NUMMER` eintragen. Knöpfe und Texte stellen sich über `data-bestellung="an"/"aus"` von selbst um. Von Hand anzupassen sind dann
 nur die Antwort in `chat.js`, zwei Kurztexte in `app.js` und die Meta-Beschreibung von `gutschein-shop.html`.
+### Bezahlen per QR-Code (Vorschau)
+
+`app.html#bezahlen` zeigt Kunden den Ablauf, `kasse.html` die Ansicht für das Team. Schild je Standort: `app.html?von=bezahlen-eschborn#bezahlen`. Es fließt kein Geld, jeder Code ist ein Muster, und `kasse.html` sagt das auch. `qrcode.js` ist die Bibliothek qrcode-generator 1.4.4 (MIT).
+
+Für den echten Betrieb fehlen: Zahlungskonto von TOP WASH, ein kleiner Server und eine Anmeldung für das Team. Der Server legt die Zahlung an, prüft die Bestätigung des Zahlungsdienstes, erzeugt einen zufälligen Code und entwertet ihn beim Scannen genau einmal. Preise und „bezahlt“ dürfen nie aus dem QR-Code oder dem Browser des Kunden übernommen werden.
+
 Programm-Berater: `WISHES` in `app.js`, die Zahl ist der Platz des Programms in `PROGRAMS`. Die Kalender-Erinnerung ist eine Serie im gewählten Abstand. Ist der gemerkte Standort zu, zeigt die Startseite die jetzt offenen.
 
 Umfrage zu den Öffnungszeiten: `app.html#umfrage`, je Standort mit Vorauswahl über `app.html?von=umfrage-eschborn#umfrage` (ebenso `frankfurt`, `bad-nauheim`, `neu-isenburg`). Ergebnisse stehen in GoatCounter unter `umfrage/STANDORT/ZEIT/ja|nein`.

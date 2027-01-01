@@ -111,6 +111,12 @@
     <ol id="programs" class="ladder"></ol>
     <p class="note">Preise inkl. MwSt., an allen 4 Standorten. Bar oder Karte. Für Transporter, Vans und größere Fahrzeuge kann ein Aufpreis anfallen – bitte am Terminal fragen. Änderungen und Irrtümer vorbehalten.</p>
     <a class="btn ghost" href="preise.html">Alle Leistungen vergleichen</a>
+    <div class="offer">
+      <span class="tag warn">Vorschau</span>
+      <h3>In der Schlange bezahlen</h3>
+      <p>QR-Code scannen, am Handy zahlen, Wasch-Code an der Kasse zeigen. Probieren Sie den Ablauf aus, echtes Bezahlen geht noch nicht.</p>
+      <a class="btn" href="#bezahlen">Ablauf ausprobieren</a>
+    </div>
     <h2><svg class="i"><use href="#i-gift"/></svg>Gutscheine und Karten</h2>
     <div class="offer">
       <span data-bestellung="an" class="tag open">Heute bestellbar</span><span data-bestellung="aus" class="tag warn">Vorschau</span>
@@ -203,6 +209,32 @@
     </div>
     <a class="btn wide" href="#auto">Wäsche eintragen</a>
     <button type="button" class="btn ghost wide" id="resetChecks">Liste zurücksetzen</button>
+  </section>
+
+  <section id="v-bezahlen" class="view" aria-label="Bezahlen per QR-Code" hidden>
+    <p class="fit warn">Vorschau: Hier wird nichts abgebucht, und der Code gilt nicht für eine Wäsche. Bitte zahlen Sie an der Kasse.</p>
+    <div class="block">
+      <h2><svg class="i"><use href="#i-car"/></svg>In der Schlange bezahlen</h2>
+      <ol class="steps">
+        <li><b>Scannen:</b> QR-Code am Schild mit der Handykamera öffnen</li>
+        <li><b>Wählen:</b> Waschprogramm antippen</li>
+        <li><b>Zahlen:</b> mit Karte, Apple Pay oder Google Pay</li>
+      </ol>
+      <p class="note">Handy bitte nur im Stand und mit ausgeschaltetem Motor nutzen. Oder Ihr Beifahrer übernimmt das.</p>
+      <h2><svg class="i"><use href="#i-check"/></svg>Vorne an der Kasse</h2>
+      <ol class="steps" start="4" style="counter-reset: stufe 3">
+        <li><b>Zeigen:</b> Wasch-Code auf dem Handy bereithalten</li>
+        <li><b>Auschecken:</b> Das Team scannt den Code und startet Ihr Programm</li>
+      </ol>
+      <p class="note">Kein Netz oder Akku leer? Bar oder mit Karte an der Kasse zahlen geht immer.</p>
+    </div>
+    <form id="payForm" class="block">
+      <h2><svg class="i"><use href="#i-play"/></svg>Jetzt ausprobieren</h2>
+      <label>Standort<select id="payPlace"></select></label>
+      <fieldset><legend>Waschprogramm</legend><div id="payProg"></div></fieldset>
+      <button class="btn wide" type="submit">Bezahlen ausprobieren, 0 €</button>
+    </form>
+    <div id="payCode" class="ticket" role="status" hidden></div>
   </section>
 
   <section id="v-umfrage" class="view" aria-label="Umfrage" hidden>

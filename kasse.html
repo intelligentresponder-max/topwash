@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>TOP WASH Kasse – Vorschau</title>
+<meta name="theme-color" content="#004289">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="tailwind.css">
+<link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="tw-top">
+  <div class="tw-bar">
+    <img src="images/logo-top-wash.png" width="635" height="400" alt="TOP WASH">
+    <h1 class="tw-title">Kasse</h1>
+  </div>
+</header>
+<main class="view">
+  <p class="fit warn">Probe: Dieser Code ist ein Muster und nicht bezahlt. Bitte keine Wäsche starten.</p>
+  <div id="till" role="status"></div>
+  <button type="button" class="btn wide" id="use" hidden>Code einlösen (Probe)</button>
+  <button type="button" class="btn ghost wide" id="again" hidden>Probe neu starten</button>
+  <div class="block">
+    <h2>So läuft das Auschecken</h2>
+    <ol class="steps">
+      <li>Code des Kunden mit der Handykamera scannen</li>
+      <li>Farbe und Standort prüfen: Nur bei Grün weitermachen</li>
+      <li>„Code einlösen“ tippen und das gezeigte Programm starten</li>
+    </ol>
+    <p>Jeder Code gilt einmal. Wird er noch einmal gezeigt, erscheint Rot.</p>
+    <p class="note">Ein Bildschirmfoto der Zahlung reicht nicht. Es zählt nur, was diese Ansicht nach dem Scannen zeigt.</p>
+  </div>
+  <a class="btn ghost" href="app.html#bezahlen">Zurück zur Kunden-Ansicht</a>
+  <noscript><p class="block">Die Kassen-Ansicht braucht JavaScript.</p></noscript>
+</main>
+<script src="kasse.js"></script>
+</body>
+</html>
