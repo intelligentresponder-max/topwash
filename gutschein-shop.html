@@ -632,6 +632,10 @@
       message += `\nBitte um Bestätigung und Zusendung der Bankverbindung für die Vorab-Zahlung, damit der Versand losgehen kann.`;
     }
 
+    if (document.documentElement.classList.contains('in-app')) {
+      message += `\nBestellt über die App${window.topwashVon ? ' (' + window.topwashVon + ')' : ''}`;
+      if (window.topwashZaehlen) window.topwashZaehlen('gutschein-bestellt');
+    }
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
   }
 
