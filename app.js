@@ -6,9 +6,9 @@
   // Zeiten in Minuten ab Mitternacht: [Mo–Fr], [Sa]. Sonntag geschlossen.
   var PLACES = [
     { id: "frankfurt", name: "Frankfurt", street: "Karl-von-Drais-Str. 15", town: "60435 Frankfurt – Eckenheim", tel: "+496954805773", telText: "069 54805773", wk: [480, 1140], sa: [480, 1080], lat: 50.1478, lon: 8.682, q: "Karl-von-Drais-Straße 15 60435 Frankfurt" },
-    { id: "bad-nauheim", name: "Bad Nauheim", street: "Hubert-Vergölst-Str. 4", town: "61231 Bad Nauheim", tel: "+496032349630", telText: "06032 349630", wk: [510, 1110], sa: [480, 1080], lat: 50.3623, lon: 8.7547, q: "Hubert-Vergölst-Straße 4 61231 Bad Nauheim" },
+    { id: "bad-nauheim", name: "Bad Nauheim", street: "Hubert-Vergölst-Str. 4", town: "61231 Bad Nauheim", tel: "+496032349630", telText: "06032 349630", wk: [540, 1080], sa: [540, 1080], lat: 50.3623, lon: 8.7547, q: "Hubert-Vergölst-Straße 4 61231 Bad Nauheim" },
     { id: "eschborn", name: "Eschborn", street: "Praunheimer Str. 5", town: "65760 Eschborn", tel: "+4961967694769", telText: "06196 7694769", wk: [480, 1140], sa: [480, 1080], lat: 50.14215, lon: 8.57752, q: "Praunheimer Straße 5 65760 Eschborn" },
-    { id: "neu-isenburg", name: "Neu-Isenburg", street: "Karlstr. 15", town: "63263 Neu-Isenburg", tel: "+49610234419", telText: "06102 34419", wk: [510, 1110], sa: [480, 1080], lat: 50.0571, lon: 8.697, q: "Karlstraße 15 63263 Neu-Isenburg" }
+    { id: "neu-isenburg", name: "Neu-Isenburg", street: "Karlstr. 15", town: "63263 Neu-Isenburg", tel: "+49610234419", telText: "06102 34419", wk: [540, 1080], sa: [540, 1080], lat: 50.0571, lon: 8.697, q: "Karlstraße 15 63263 Neu-Isenburg" }
   ];
   var PROGRAMS = [
     { name: "Soft-Schaum", price: 12, step: "#75d1ff", adds: ["Handvorwäsche mit Felgenreinigung", "3 Textilwäsche-Stufen", "Doppelte Trocknung"] },
