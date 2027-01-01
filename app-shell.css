@@ -9,7 +9,7 @@
 .tw-share { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: 0 -.6rem 0 0; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
 .tw-toast { position: fixed; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; margin: 0; background: #082e4a; color: #fff; padding: .7rem 1.1rem; border-radius: .6rem; font: 600 1rem/1.4 system-ui, sans-serif; max-width: 90vw; overflow-wrap: anywhere; }
 .tw-i { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tw-lamellen { display: flex; height: 1.25rem; pointer-events: none; }
+.tw-lamellen { overflow-x: clip; display: flex; height: 1.25rem; pointer-events: none; }
 .tw-lamellen i { flex: 1; background: #004289; border-radius: 0 0 5px 5px; transform-origin: top; }
 .tw-lamellen i:nth-child(3n+1) { background: #0a529f; height: 78%; }
 .tw-lamellen i:nth-child(4n+2) { background: #0166a8; height: 100%; }

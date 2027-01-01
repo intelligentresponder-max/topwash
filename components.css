@@ -423,3 +423,6 @@
   border-radius: inherit;
   pointer-events: none;
 }
+
+/* Bestellung per WhatsApp: Schalter in bestellung.js */
+html:not(.bestellung-an) [data-bestellung="an"], .bestellung-an [data-bestellung="aus"] { display: none !important; }

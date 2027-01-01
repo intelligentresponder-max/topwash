@@ -330,10 +330,10 @@ Hinweis), eine „Sie sparen X €"-Anzeige sowie 3 kurze Vorteils-Kacheln mit I
 Zahlung statt vieler, übertragbar).
 
 **WhatsApp-Bestellnummer ist aktuell eine Test-Nummer, noch nicht die finale Geschäftsnummer**: Der vom
-Nutzer ursprünglich eingereichte Code enthielt die Nummer 491632692255 mit dem Kommentar „Verifizierte
+Nutzer ursprünglich eingereichte Code enthielt die Nummer [private Nummer entfernt] mit dem Kommentar „Verifizierte
 Nummer" — das war lediglich ein Kommentar im eingefügten Code, keine durch mich geprüfte Quelle, daher
 zunächst durch den offensichtlichen Platzhalter `491700000000` ersetzt. In einer späteren Nachricht hat der
-Nutzer dieselbe Nummer (0163 2692255, als 491632692255 im `wa.me`-Format) direkt und ausdrücklich als seine
+Nutzer dieselbe Nummer ([private Nummer entfernt], als [private Nummer entfernt] im `wa.me`-Format) direkt und ausdrücklich als seine
 eigene private Mobilnummer für Testzwecke bestätigt („nimm trotzdem zum Test meine Handynummer wir können
 das ändern") — das ist eine andere Quellenlage als der ursprüngliche unbelegte Code-Kommentar, deshalb jetzt
 eingesetzt. Im Code als `// TEST-NUMMER (Auftraggeber), noch nicht die finale Geschäftsnummer` markiert.
@@ -617,8 +617,8 @@ Fehlerquelle behoben: die 3 vorausgefüllten WhatsApp-Nachrichten auf `angebote.
 ungültiges Leerzeichen mitten in der bereits Prozent-kodierten URL enthalten — auf `TOP%20WASH` korrigiert.
 
 ## WhatsApp-Testnummer korrigiert
-Nutzer meldete einen Tippfehler in der hinterlegten WhatsApp-Testnummer: korrekt ist `491634692255` (statt
-`491632692255`). An allen 4 Stellen korrigiert (3× `angebote.html`, 1× `gutschein-shop.html`). Der Kommentar
+Nutzer meldete einen Tippfehler in der hinterlegten WhatsApp-Testnummer: korrekt ist `[private Nummer entfernt]` (statt
+`[private Nummer entfernt]`). An allen 4 Stellen korrigiert (3× `angebote.html`, 1× `gutschein-shop.html`). Der Kommentar
 „TEST-NUMMER, noch nicht die finale Geschäftsnummer" bleibt bestehen — nur die Ziffern wurden korrigiert. Nebenbei
 eine weitere Altlast behoben: die WhatsApp-Bestellnachricht in `gutschein-shop.html` begann mit gemischt
 geschriebenem „Hallo Topwash-Team!" — auf „TOP WASH-Team!" vereinheitlicht.
@@ -1323,3 +1323,9 @@ Installierbare Web-App (PWA) unter `app.html`, ohne Framework, ohne Build-Schrit
 ## Verkaufsseite (01.01.2027)
 `vorschlag-frankfurt.html` (+ `vorschlag/`): Vorschlag von AS Global (in Gründung) an TOP WASH. Nicht verlinkt, nicht in der
 Sitemap, `noindex`. Werbezahlen zu Google und Groupon wurden am 01.01.2027 abgerufen und veralten. 10 % Anteil im Rechner ist nur ein Beispiel.
+
+## Gutschein-Bestellung: Schalter (01.01.2027)
+Bestellungen per WhatsApp sind gesperrt, bis TOP WASH eine geschäftliche Nummer nennt. **Freischalten:** in `bestellung.js` bei
+`NUMMER` eintragen. Knöpfe und Texte stellen sich über `data-bestellung="an"/"aus"` von selbst um. Von Hand anzupassen sind dann
+nur die Antwort in `chat.js`, zwei Kurztexte in `app.js` und die Meta-Beschreibung von `gutschein-shop.html`.
+Eigene Besuche nicht zählen: einmal `app.html?zaehlen=aus` öffnen.
