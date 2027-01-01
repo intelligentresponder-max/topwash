@@ -1319,3 +1319,7 @@ Installierbare Web-App (PWA) unter `app.html`, ohne Framework, ohne Build-Schrit
 - **QR-Codes**: `app.html?von=NAME` merkt sich den Aushang für diesen Besuch; Gutschein-Bestellungen aus der App tragen den Vermerk „Bestellt über die App (NAME)“.
 - **Offline**: `sw.js` lädt erst aus dem Netz, dann aus dem Speicher. Kommen App-Dateien dazu, dort `FILES` ergänzen und `CACHE` hochzählen.
 - **Bewusst nicht drin**: Online-Zahlung (Shop noch nicht aktiv), digitale Treuekarte (kein bestätigtes Angebot), Push-Nachrichten (bräuchten einen Server).
+
+## Verkaufsseite (01.01.2027)
+`vorschlag-frankfurt.html` (+ `vorschlag/`): Vorschlag von AS Global (in Gründung) an TOP WASH. Nicht verlinkt, nicht in der
+Sitemap, `noindex`. Werbezahlen zu Google und Groupon wurden am 01.01.2027 abgerufen und veralten. 10 % Anteil im Rechner ist nur ein Beispiel.

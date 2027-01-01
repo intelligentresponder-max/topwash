@@ -10,4 +10,13 @@
   }
   ["n", "p", "a"].forEach(function (id) { $(id).addEventListener("input", run); });
   run();
+
+  // Werbeplan: ab wie vielen Wäschen ist der Einsatz durch Umsatz gedeckt?
+  function plan() {
+    var k = document.querySelectorAll(".k:checked").length, e = Number($("e").value), q = Number($("q").value), sum = k * e, need = Math.ceil(sum / q);
+    $("eO").textContent = e + " €"; $("qO").textContent = q + " €";
+    $("g").textContent = euro(sum); $("v").textContent = need + (need === 1 ? " Wäsche" : " Wäschen"); $("t").textContent = Math.ceil(need / 4);
+  }
+  document.querySelectorAll(".k, #e, #q").forEach(function (x) { x.addEventListener("input", plan); });
+  plan();
 })();
