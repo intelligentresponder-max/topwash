@@ -48,8 +48,8 @@
         en: ["opening", "hours", "open", "when are you", "what time"]
       },
       answer: {
-        de: "Die Öffnungszeiten variieren leicht je Standort: meist Mo–Fr zwischen 08:00 und 19:00 Uhr (je nach Standort 08:30–18:30 bzw. 08:00–19:00 Uhr), Sa 08:00–18:00 Uhr, sonntags geschlossen. Genaue Zeiten je Standort auf der <a href=\"" + BASE + "standorte.html\" class=\"underline font-semibold\">Standorte-Seite</a>.",
-        en: "Opening hours vary slightly by location: generally Mon–Fri between 8am and 7pm (8:30am–6:30pm or 8am–7pm depending on location), Sat 8am–6pm, closed Sundays. Exact hours per location on our <a href=\"" + BASE + "standorte.html\" class=\"underline font-semibold\">Locations page</a>."
+        de: "Die Öffnungszeiten variieren leicht je Standort: Frankfurt und Eschborn Mo–Fr 08:00–19:00 Uhr, Sa 08:00–18:00 Uhr; Bad Nauheim und Neu-Isenburg Mo–Sa 09:00–18:00 Uhr, sonntags geschlossen. Genaue Zeiten je Standort auf der <a href=\"" + BASE + "standorte.html\" class=\"underline font-semibold\">Standorte-Seite</a>.",
+        en: "Opening hours vary slightly by location: Frankfurt and Eschborn Mon–Fri 8am–7pm, Sat 8am–6pm; Bad Nauheim and Neu-Isenburg Mon–Sat 9am–6pm, closed Sundays. Exact hours per location on our <a href=\"" + BASE + "standorte.html\" class=\"underline font-semibold\">Locations page</a>."
       }
     },
     {
