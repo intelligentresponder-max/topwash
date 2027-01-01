@@ -11,7 +11,7 @@
     { id: "neu-isenburg", name: "Neu-Isenburg", street: "Karlstr. 15", town: "63263 Neu-Isenburg", tel: "+49610234419", telText: "06102 34419", wk: [540, 1080], sa: [540, 1080], lat: 50.0571, lon: 8.697, q: "Karlstraße 15 63263 Neu-Isenburg" }
   ];
   var PROGRAMS = [
-    { name: "Soft-Schaum", price: 12, step: "#75d1ff", adds: ["Handvorwäsche mit Felgenreinigung", "3 Textilwäsche-Stufen", "Doppelte Trocknung"] },
+    { name: "Soft-Schaum", price: 12, step: "#75d1ff", adds: ["3 Stufen Handvorwäsche mit Felgenreinigung", "3 Textilwäsche-Stufen", "Doppelte Trocknung"] },
     { name: "Komplett", price: 15, step: "#2fb9ff", adds: ["Wachs-Versiegelung", "Unterboden-Wäsche", "Unterboden-Rostschutz"] },
     { name: "Lotus", price: 18, step: "#0080d0", adds: ["Lotus-Glanz"] },
     { name: "DAS BESTE", price: 20, step: "#0166a8", adds: ["Poliertrocknung"] },
@@ -54,7 +54,8 @@
       ["faq.html", "Häufige Fragen", "Ablauf, Haftung, Bezahlung, Fahrzeuge", "help", "faq schaden wartezeit cabrio karte bar"],
       ["glossar.html", "Glossar", "Fachbegriffe kurz erklärt", "list", "begriffe bioreaktor"],
       ["#check", "Einfahrt vorbereiten", "Checkliste vor der Anlage", "check", "antenne spiegel wischer regensensor"],
-      ["#frage", "Frage stellen", "Der Assistent antwortet auf Deutsch und Englisch", "chat", "chat hilfe english"]]],
+      ["#frage", "Frage stellen", "Der Assistent antwortet auf Deutsch und Englisch", "chat", "chat hilfe english"],
+      ["#umfrage", "Umfrage zu den Öffnungszeiten", "Drei Fragen, ohne Namen", "help", "wunschzeit abends geöffnet meinung"]]],
     ["TOP WASH kennenlernen", [
       ["index.html#prozess", "So läuft die Wäsche", "Handvorwäsche, Textilwäsche, Trocknung", "drop", "ablauf stufen felgen"],
       ["index.html#video", "Video aus Neu-Isenburg", "Einmal durch die Waschstraße", "play", "film youtube"],
@@ -74,7 +75,7 @@
       ["index.html?web", "Zur normalen Website", "App-Ansicht verlassen", "home", "homepage"]]]
   ];
   var DAYS = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-  var TITLES = { start: "Start", standorte: "Standorte", shop: "Shop", blog: "Blog", mehr: "Mehr", auto: "Mein Auto", check: "Einfahrt" };
+  var TITLES = { start: "Start", standorte: "Standorte", shop: "Shop", blog: "Blog", mehr: "Mehr", auto: "Mein Auto", check: "Einfahrt", umfrage: "Umfrage" };
   var KEY = "topwashApp";
 
   // Merkt sich für diesen Tab: Inhaltsseiten im App-Rahmen zeigen (app-shell.js)
@@ -88,7 +89,7 @@
   function euro(n) { return n.toFixed(2).replace(".", ",") + " €"; }
 
   /* ---- Speicher ---- */
-  var state = { place: "frankfurt", weeks: 4, log: [], checks: [], h: "", w: "" };
+  var state = { place: "frankfurt", weeks: 4, log: [], checks: [], h: "", w: "", poll: "" };
   var saveOk = true;
   try {
     var old = JSON.parse(localStorage.getItem(KEY));
@@ -315,6 +316,35 @@
   });
   $("resetChecks").addEventListener("click", function () { state.checks = []; save(); drawChecks(); });
 
+  /* ---- Umfrage: eine Antwort = ein Zählereignis „umfrage/STANDORT/ZEIT/ja|nein“ bei GoatCounter ---- */
+  var POLL_TIMES = [["vor-8", "Vor 8 Uhr"], ["8-12", "8 bis 12 Uhr"], ["12-17", "12 bis 17 Uhr"], ["17-19", "17 bis 19 Uhr"], ["nach-19", "Nach 19 Uhr"]];
+  function choices(name, list) {
+    return list.map(function (c) { return '<label><input type="radio" name="' + name + '" value="' + c[0] + '" required><span>' + c[1] + "</span></label>"; }).join("");
+  }
+  $("pollPlace").innerHTML = choices("ort", PLACES.map(function (p) { return [p.id, p.name]; }));
+  $("pollTime").innerHTML = choices("zeit", POLL_TIMES);
+  $("pollShut").innerHTML = choices("zu", [["ja", "Ja"], ["nein", "Nein"]]);
+  // Aushang je Standort: app.html?von=umfrage-eschborn#umfrage wählt den Standort vor
+  var pollFrom = /^umfrage-(.+)$/.exec(window.topwashVon || "");
+  if (pollFrom) $("pollForm").querySelectorAll('[name="ort"]').forEach(function (r) { r.checked = r.value === pollFrom[1]; });
+  function pollDone() {
+    $("pollForm").hidden = true;
+    $("pollMsg").className = "fit open";
+    $("pollMsg").textContent = "Danke, Ihre Antworten sind angekommen.";
+  }
+  if (state.poll) pollDone();
+  $("pollForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = this, btn = f.querySelector("button"), msg = $("pollMsg");
+    function val(n) { return f.querySelector('[name="' + n + '"]:checked').value; }
+    function fail(text) { btn.disabled = false; msg.className = "fit warn"; msg.textContent = text; }
+    btn.disabled = true; msg.textContent = "";
+    var hit = window.topwashZaehlen && window.topwashZaehlen("umfrage/" + val("ort") + "/" + val("zeit") + "/" + val("zu"));
+    if (!hit) return fail("Dieses Gerät wird nicht mitgezählt, deshalb wurde nichts gesendet.");
+    hit.onload = function () { state.poll = iso(berlin().day); save(); pollDone(); };
+    hit.onerror = function () { fail("Das Senden hat nicht geklappt. Bitte Internet oder Werbeblocker prüfen und noch einmal senden."); };
+  });
+
   /* ---- Navigation per Adresse, damit die Zurück-Taste funktioniert ---- */
   $("lamellen").innerHTML = new Array(27).join("<i></i>");
   function show() {
@@ -324,7 +354,7 @@
     Object.keys(TITLES).forEach(function (k) { $("v-" + k).hidden = k !== v; });
     $("title").textContent = TITLES[v];
     document.querySelectorAll(".tw-tabs a").forEach(function (a) {
-      if (a.hash === "#" + (v === "check" ? "start" : v === "blog" ? "mehr" : v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      if (a.hash === "#" + (v === "check" || v === "umfrage" ? "start" : v === "blog" ? "mehr" : v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     var chat = $("topwash-chat-close"), panel = $("topwash-chat-panel");
     if (chat && panel && !panel.hidden) chat.click();

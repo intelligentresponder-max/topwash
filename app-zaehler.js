@@ -25,8 +25,10 @@
   } catch (e) { /* Speicher gesperrt */ }
 
   function count(name) {
-    if (!CODE || ownDevice) return;
-    new Image().src = "https://" + CODE + ".goatcounter.com/count?e=true&p=" + encodeURIComponent(name) + "&r=" + encodeURIComponent(from || "direkt") + "&rnd=" + Math.random().toString(36).slice(2);
+    if (!CODE || ownDevice) return null;
+    var img = new Image();
+    img.src = "https://" + CODE + ".goatcounter.com/count?e=true&p=" + encodeURIComponent(name) + "&r=" + encodeURIComponent(from || "direkt") + "&rnd=" + Math.random().toString(36).slice(2);
+    return img;
   }
   window.topwashZaehlen = count;
 

@@ -59,11 +59,28 @@
 
   <section id="v-start" class="view" aria-label="Start">
     <div id="myPlace"></div>
+    <section class="hand" aria-labelledby="handTitle">
+      <img src="images/handvorwaesche-team.jpg" width="1200" height="590" alt="Zwei TOP WASH-Mitarbeiter bürsten ein eingeschäumtes Auto von Hand vor">
+      <div>
+        <h2 id="handTitle">3 Stufen Handvorwäsche ab 12 €</h2>
+        <ol>
+          <li><b>Einsprühen</b> Felgen und Karosserie</li>
+          <li><b>Abspülen</b> mit Hochdruck</li>
+          <li><b>Bürsten</b> von Front, Scheiben, Spiegeln und Heck</li>
+        </ol>
+        <p>Mit Unterboden-Wäsche und Wachs für 15 €.</p>
+        <a class="btn" href="#shop">Programme ansehen</a>
+      </div>
+    </section>
     <a class="row-link" href="#check">
       <svg class="i"><use href="#i-list"/></svg>
       <span><b>Einfahrt vorbereiten</b><small>8 Handgriffe, bevor Sie in die Anlage fahren</small></span>
     </a>
     <div id="nextWash"></div>
+    <a class="row-link light" href="#umfrage">
+      <svg class="i"><use href="#i-help"/></svg>
+      <span><b>Wann möchten Sie waschen?</b><small>3 Fragen zu den Öffnungszeiten, ohne Namen</small></span>
+    </a>
     <div class="block">
       <h2><svg class="i"><use href="#i-book"/></svg>Aus dem Blog</h2>
       <ul class="cards" id="startBlog"></ul>
@@ -181,6 +198,19 @@
     </div>
     <a class="btn wide" href="#auto">Wäsche eintragen</a>
     <button type="button" class="btn ghost wide" id="resetChecks">Liste zurücksetzen</button>
+  </section>
+
+  <section id="v-umfrage" class="view" aria-label="Umfrage" hidden>
+    <form id="pollForm" class="view">
+      <p class="lead">Drei Fragen zu den Öffnungszeiten. Sie geben keinen Namen an.</p>
+      <fieldset><legend>1. Wo waschen Sie?</legend><div id="pollPlace"></div></fieldset>
+      <fieldset><legend>2. Wann möchten Sie am liebsten waschen?</legend><div id="pollTime"></div></fieldset>
+      <fieldset><legend>3. Standen Sie schon einmal vor geschlossener Anlage?</legend><div id="pollShut"></div></fieldset>
+      <button class="btn wide" type="submit">Antworten senden</button>
+      <p class="note">Gezählt wird nur Ihre Auswahl, über den Dienst GoatCounter und ohne Cookies. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
+    </form>
+    <p id="pollMsg" class="fit" role="status"></p>
+    <p class="note">Die Umfrage führt AS Global (in Gründung) als Betreiber dieser App durch. Die Öffnungszeiten legt TOP WASH fest, sie gelten bis auf Weiteres unverändert.</p>
   </section>
 
   <noscript><p class="block">Die App braucht JavaScript. Alle Angaben finden Sie auch auf der <a href="standorte.html">Website</a>.</p></noscript>

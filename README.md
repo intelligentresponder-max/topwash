@@ -1328,4 +1328,6 @@ Sitemap, `noindex`. Werbezahlen zu Google und Groupon wurden am 01.01.2027 abger
 Bestellungen per WhatsApp sind gesperrt, bis TOP WASH eine geschäftliche Nummer nennt. **Freischalten:** in `bestellung.js` bei
 `NUMMER` eintragen. Knöpfe und Texte stellen sich über `data-bestellung="an"/"aus"` von selbst um. Von Hand anzupassen sind dann
 nur die Antwort in `chat.js`, zwei Kurztexte in `app.js` und die Meta-Beschreibung von `gutschein-shop.html`.
+Umfrage zu den Öffnungszeiten: `app.html#umfrage`, je Standort mit Vorauswahl über `app.html?von=umfrage-eschborn#umfrage` (ebenso `frankfurt`, `bad-nauheim`, `neu-isenburg`). Ergebnisse stehen in GoatCounter unter `umfrage/STANDORT/ZEIT/ja|nein`.
+
 Eigene Besuche nicht zählen: einmal `app.html?zaehlen=aus` öffnen.
