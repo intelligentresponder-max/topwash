@@ -1,9 +1,9 @@
 /* Besucherzähler der App, ohne Cookies und ohne Kennung (Dienst: GoatCounter).
-   EINSCHALTEN: Konto auf goatcounter.com anlegen und den gewählten Code hier eintragen, z. B. "topwash".
-   Solange CODE leer ist, wird nichts gezählt und nichts gesendet. */
+   Auswertung: https://topwash-app.goatcounter.com
+   AUSSCHALTEN: CODE leeren (""), dann wird nichts gezählt und nichts gesendet. */
 (function () {
   "use strict";
-  var CODE = "";
+  var CODE = "topwash-app";
 
   // Herkunft aus dem QR-Code, z. B. app.html?von=qr-frankfurt. Gilt nur, bis die App geschlossen wird.
   var from = "";
