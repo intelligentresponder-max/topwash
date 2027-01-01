@@ -120,3 +120,24 @@ input, select { width: 100%; min-width: 0; min-height: 3rem; padding: .5rem .7re
 
 /* Bestellung per WhatsApp: Schalter in bestellung.js */
 html:not(.bestellung-an) [data-bestellung="an"], .bestellung-an [data-bestellung="aus"] { display: none !important; }
+
+/* Handvorwäsche auf der Startseite */
+.hand { background: #fff; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+.hand img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.hand > div { padding: 1rem; display: grid; gap: .75rem; }
+.hand p { margin: 0; font-weight: 700; }
+.hand ol { list-style: none; margin: 0; padding: 0; counter-reset: stufe; display: grid; gap: .5rem; }
+.hand li { counter-increment: stufe; position: relative; padding-left: 2.4rem; min-height: 1.7rem; }
+.hand li::before { content: counter(stufe); position: absolute; left: 0; top: 0; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--logo); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.row-link.light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.row-link.light .i { color: var(--logo); }
+.row-link.light small { color: var(--soft); }
+
+/* Umfrage */
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
+fieldset > div { background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+fieldset label { display: flex; align-items: center; gap: .9rem; min-height: 3rem; padding: .5rem 1rem; cursor: pointer; }
+fieldset label + label { border-top: 1px solid var(--line); }
+fieldset input { width: 1.4rem; height: 1.4rem; min-height: 0; flex: none; margin: 0; accent-color: var(--logo); }
+.btn:disabled { opacity: .6; cursor: default; }
