@@ -59,6 +59,7 @@
 
   <section id="v-start" class="view" aria-label="Start">
     <div id="myPlace"></div>
+    <div id="stillOpen"></div>
     <section class="hand" aria-labelledby="handTitle">
       <img src="images/handvorwaesche-team.jpg" width="1200" height="590" alt="Zwei TOP WASH-Mitarbeiter bürsten ein eingeschäumtes Auto von Hand vor">
       <div>
@@ -102,6 +103,10 @@
   <section id="v-shop" class="view" aria-label="Shop" hidden>
     <img class="photo" src="images/tunnel-anzeige-lotus-pflege.jpg" alt="Leuchtanzeige im Waschtunnel zeigt das laufende Programm Lotus-Pflege">
     <h2><svg class="i"><use href="#i-drop"/></svg>Waschprogramme</h2>
+    <form id="wishForm">
+      <fieldset><legend>Was ist Ihnen wichtig?</legend><div id="wishes"></div></fieldset>
+    </form>
+    <p id="wishResult" class="fit open" role="status"></p>
     <p class="lead">Jedes Programm enthält alles aus dem vorigen und legt etwas drauf.</p>
     <ol id="programs" class="ladder"></ol>
     <p class="note">Preise inkl. MwSt., an allen 4 Standorten. Bar oder Karte. Für Transporter, Vans und größere Fahrzeuge kann ein Aufpreis anfallen – bitte am Terminal fragen. Änderungen und Irrtümer vorbehalten.</p>

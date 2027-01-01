@@ -141,3 +141,6 @@ fieldset label { display: flex; align-items: center; gap: .9rem; min-height: 3re
 fieldset label + label { border-top: 1px solid var(--line); }
 fieldset input { width: 1.4rem; height: 1.4rem; min-height: 0; flex: none; margin: 0; accent-color: var(--logo); }
 .btn:disabled { opacity: .6; cursor: default; }
+
+/* Programm-Berater: empfohlenes Programm in der Liste */
+.ladder > .pick { background: var(--open-bg); }

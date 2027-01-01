@@ -150,6 +150,7 @@
     var r = Math.PI / 180, x = Math.sin((p.lat - here.lat) * r / 2), y = Math.sin((p.lon - here.lon) * r / 2);
     return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(p.lat * r) * Math.cos(here.lat * r) * y * y));
   }
+  function mapsUrl(p) { return "https://www.google.com/maps/dir/?api=1&amp;destination=" + encodeURIComponent("TOP WASH, " + p.q); }
   function placeCard(p, main) {
     var s = status(p), out = '<article class="place' + (main ? " main" : "") + '"><div class="place-top"><div><h2>' + p.name + "</h2><address>" + p.street + "<br>" + p.town + "</address></div>";
     if (!main && here) out += '<span class="dist">' + distance(p).toFixed(1).replace(".", ",") + " km</span>";
@@ -160,7 +161,7 @@
       out += '<div class="strip" role="img" aria-label="Heute geöffnet von ' + clock(s.h[0]) + " bis " + clock(s.h[1]) + ', jetzt ist es ' + clock(s.min) + '"><b style="left:' + pos(s.h[0]) + "%;width:" + (pos(s.h[1]) - pos(s.h[0])) + '%"></b><i style="left:' + pos(s.min) + '%"></i></div><div class="scale" aria-hidden="true"><span>6 Uhr</span><span>11</span><span>16</span><span>21 Uhr</span></div>';
     }
     out += '<p class="hours">Mo–Fr ' + clock(p.wk[0]) + "–" + clock(p.wk[1]) + ", Sa " + clock(p.sa[0]) + "–" + clock(p.sa[1]) + ", So&nbsp;geschlossen</p>";
-    out += '<div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + encodeURIComponent("TOP WASH, " + p.q) + '">' + icon("route") + 'Route</a><a class="btn ghost" href="tel:' + p.tel + '" aria-label="' + p.name + " anrufen, " + p.telText + '">' + icon("phone") + "Anrufen</a></div>";
+    out += '<div class="actions"><a class="btn" target="_blank" rel="noopener" href="' + mapsUrl(p) + '">' + icon("route") + 'Route</a><a class="btn ghost" href="tel:' + p.tel + '" aria-label="' + p.name + " anrufen, " + p.telText + '">' + icon("phone") + "Anrufen</a></div>";
     out += main ? '<a class="plain" href="#standorte">Anderen Standort wählen</a>'
       : p.id === state.place ? "<p><b>Ihr Standort auf der Startseite</b></p>"
       : '<button type="button" class="plain" data-fav="' + p.id + '">Als meinen Standort merken</button>';
@@ -168,6 +169,12 @@
   }
   function drawPlaces() {
     $("myPlace").innerHTML = placeCard(placeById(state.place), true);
+    // Ist der eigene Standort zu, andere zeigen, die jetzt offen sind
+    var isOpen = function (p) { var s = status(p); return s.h && s.min >= s.h[0] && s.min < s.h[1]; };
+    var others = isOpen(placeById(state.place)) ? [] : PLACES.filter(isOpen);
+    $("stillOpen").innerHTML = !others.length ? "" : '<div class="block"><h2>' + icon("pin") + 'Hier ist jetzt geöffnet</h2><ul class="list">' + others.map(function (p) {
+      return '<li><a class="item" target="_blank" rel="noopener" href="' + mapsUrl(p) + '">' + icon("route") + "<span><b>" + p.name + ", bis " + clock(status(p).h[1]) + " Uhr</b><small>Route zu " + p.street + "</small></span></a></li>";
+    }).join("") + "</ul></div>";
     var list = PLACES.slice();
     if (here) list.sort(function (a, b) { return distance(a) - distance(b); });
     $("places").innerHTML = list.map(function (p) { return placeCard(p, false); }).join("");
@@ -195,6 +202,19 @@
   $("programs").innerHTML = PROGRAMS.map(function (p) {
     return '<li style="--step:' + p.step + '"><h2>' + p.name + ' <span class="price">' + euro(p.price) + "</span></h2><ul>" + p.adds.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul></li>";
   }).join("");
+
+  /* ---- Programm-Berater: kleinstes Programm, das alle Wünsche enthält. Zahl = Platz in PROGRAMS ---- */
+  var WISHES = [["Salz vom Unterboden spülen", 1], ["Wachs auf dem Lack", 1], ["Lotus-Glanz", 2], ["Poliertrocknung", 3], ["Intensiver Schaum bei starkem Schmutz", 4]];
+  $("wishes").innerHTML = WISHES.map(function (w) { return '<label><input type="checkbox" value="' + w[1] + '"><span>' + w[0] + "</span></label>"; }).join("");
+  function drawWish() {
+    var on = [].map.call($("wishes").querySelectorAll("input:checked"), function (c) { return Number(c.value); });
+    var n = on.length ? Math.max.apply(null, on) : -1;
+    $("wishResult").textContent = n < 0 ? "" : "Ihr Programm: " + PROGRAMS[n].name + " für " + euro(PROGRAMS[n].price) + ". Es enthält alles, was Sie angekreuzt haben.";
+    [].forEach.call($("programs").children, function (li, i) { li.classList.toggle("pick", i === n); });
+  }
+  $("wishes").addEventListener("change", drawWish);
+  $("wishForm").addEventListener("submit", function (e) { e.preventDefault(); });
+  drawWish();
 
   /* ---- Blog und Themen ---- */
   function blogCard(b) {
@@ -250,11 +270,17 @@
     var n = Math.round((t - berlin().day) / DAY);
     return n > 1 ? "in " + n + " Tagen" : n === 1 ? "morgen" : n === 0 ? "heute" : n === -1 ? "seit gestern fällig" : "seit " + -n + " Tagen fällig";
   }
+  // Erster Erinnerungstag: frühestens morgen, nicht an Sonn- und Feiertagen
+  function firstDay(t) {
+    t = Math.max(t, berlin().day + DAY);
+    while (new Date(t).getUTCDay() === 0 || holiday(t)) t += DAY;
+    return t;
+  }
   function drawCar() {
     state.log.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     var t = due(), closed = t !== null && (new Date(t).getUTCDay() === 0 ? "ein Sonntag" : holiday(t) ? "ein Feiertag" : "");
     $("plan").innerHTML = t === null ? "<p>Tragen Sie Ihre letzte Wäsche ein, dann steht hier der nächste Termin.</p>"
-      : "<p><b>Nächste Wäsche: " + nice(t) + "</b><br>" + dueText(t) + (closed ? ". Der Tag ist " + closed + ", planen Sie besser einen Werktag." : "") + "</p>" + (t > berlin().day ? '<button type="button" class="btn ghost" id="ics">' + icon("cal") + "In den Kalender</button>" : "");
+      : "<p><b>Nächste Wäsche: " + nice(t) + "</b><br>" + dueText(t) + (closed ? ". Der Tag ist " + closed + ", planen Sie besser einen Werktag." : "") + "</p>" + '<button type="button" class="btn ghost" id="ics">' + icon("cal") + (state.weeks === 1 ? "Jede Woche" : "Alle " + state.weeks + " Wochen") + ' erinnern</button><p class="note">Legt eine Serie in Ihren Kalender, ab ' + nice(firstDay(t)) + ".</p>";
     $("nextWash").innerHTML = t === null ? "" : '<div class="block"><h2>' + icon("cal") + "Nächste Wäsche</h2><p><b>" + nice(t) + "</b>, " + dueText(t) + "</p></div>";
 
     var year = String(new Date(berlin().day).getUTCFullYear()), mine = state.log.filter(function (l) { return l.date.slice(0, 4) === year; });
@@ -279,9 +305,9 @@
   $("interval").addEventListener("change", function () { state.weeks = Number(this.value); save(); drawCar(); });
   $("plan").addEventListener("click", function (e) {
     if (!e.target.closest("#ics")) return;
-    var t = due(), d = iso(t).replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+    var t = firstDay(due()), d = iso(t).replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
     var text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TOP WASH//App//DE", "BEGIN:VEVENT", "UID:" + stamp + "@topwash-app", "DTSTAMP:" + stamp,
-      "DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + iso(t + DAY).replace(/-/g, ""), "SUMMARY:Auto waschen bei TOP WASH", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Auto waschen", "TRIGGER:PT9H", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+      "DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + iso(t + DAY).replace(/-/g, ""), "RRULE:FREQ=WEEKLY;INTERVAL=" + state.weeks, "SUMMARY:Auto waschen bei TOP WASH", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Auto waschen", "TRIGGER:PT9H", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([text], { type: "text/calendar" }));
     a.download = "autowaesche.ics"; a.click();
