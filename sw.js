@@ -1,7 +1,7 @@
 /* Offline-Speicher der TOP WASH App.
    Erst Netz, dann Speicher: Preise und Zeiten sind online immer aktuell.
    Bei neuen oder umbenannten App-Dateien CACHE hochzählen. */
-var CACHE = "topwash-app-5";
+var CACHE = "topwash-app-6";
 var FILES = ["app.html", "app.css", "app.js", "app-shell.css", "app-shell.js", "app-share.js", "app-zaehler.js", "bestellung.js", "tailwind.css", "theme.css", "components.css", "nav.js", "chat.js", "manifest.webmanifest", "images/logo-top-wash.png", "images/favicon.png",
   "images/tunnel-anzeige-lotus-pflege.jpg", "images/handvorwaesche-team.jpg", "fonts/oswald-latin-600-normal.woff2"].map(abs);
 // Blog, Shop und übrige Seiten: werden beim ersten Start im Hintergrund geladen, damit sie ohne Netz lesbar sind.
