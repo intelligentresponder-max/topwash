@@ -41,8 +41,10 @@
     tabs.innerHTML = Object.keys(LABELS).map(function (k) { return '<a href="' + base + "app.html#" + k + '"' + (k === tab ? ' aria-current="true"' : "") + ">" + icon(ICONS[k]) + LABELS[k] + "</a>"; }).join("");
     document.body.insertBefore(top, document.body.firstChild);
     document.body.appendChild(tabs);
-    var share = document.createElement("script");
-    share.src = base + "app-share.js"; document.body.appendChild(share);
+    ["app-zaehler.js", "app-share.js"].forEach(function (f) {
+      var s = document.createElement("script");
+      s.src = base + f; s.async = false; document.body.appendChild(s);
+    });
     top.querySelector(".tw-back").addEventListener("click", function () {
       if (document.referrer.indexOf(base) === 0 && history.length > 1) history.back();
       else location.href = base + "app.html#" + (title === "Blog" ? "blog" : tab);
