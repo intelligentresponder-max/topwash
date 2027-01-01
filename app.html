@@ -12,6 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<script src="bestellung.js"></script>
 <link rel="stylesheet" href="tailwind.css">
 <link rel="stylesheet" href="app-shell.css">
 <link rel="stylesheet" href="app.css">
@@ -90,9 +91,9 @@
     <a class="btn ghost" href="preise.html">Alle Leistungen vergleichen</a>
     <h2><svg class="i"><use href="#i-gift"/></svg>Gutscheine und Karten</h2>
     <div class="offer">
-      <span class="tag open">Heute bestellbar</span>
+      <span data-bestellung="an" class="tag open">Heute bestellbar</span><span data-bestellung="aus" class="tag warn">Vorschau</span>
       <h3>Gutschein selbst zusammenstellen</h3>
-      <p>Aus 2 bis 99 Waschmarken, mit Mengenrabatt ab 10 Marken. Bestellt wird per WhatsApp.</p>
+      <p>Aus 2 bis 99 Waschmarken, mit Mengenrabatt ab 10 Marken. <span data-bestellung="an">Bestellt wird per WhatsApp.</span><span data-bestellung="aus">Die Bestellung startet bald.</span></p>
       <a class="btn" href="gutschein-shop.html">Gutschein zusammenstellen</a>
     </div>
     <div class="offer">

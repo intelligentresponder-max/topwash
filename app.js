@@ -44,7 +44,7 @@
       ["hr-testsieger-2016", "hr-Testsieger 2016", "Was getestet wurde und warum TOP WASH gewann", "testsieger"],
       ["sb-waschplaetze-bad-nauheim", "SB-Waschboxen in Bad Nauheim", "Selbst nacharbeiten, überdacht", "sb"],
       ["wasseraufbereitung-nachhaltigkeit-top-wash", "Wasseraufbereitung", "Brauchwasser und Regenwasser in der Anlage", "wasser"],
-      ["whatsapp-bestellung-erklaert", "Bestellen per WhatsApp", "Der Gutschein-Konfigurator Schritt für Schritt", "felge"],
+      ["whatsapp-bestellung-erklaert", "Bestellen per WhatsApp", "So läuft es, sobald die Bestellung startet", "felge"],
       ["online-shop-eroeffnung", "Der Online-Shop kommt", "Wertkarten und Waschabos bald online", "video"]]]
   ];
   // Alle übrigen Seiten: [Adresse, Titel, Kurztext, Symbol, zusätzliche Suchwörter]
@@ -64,7 +64,7 @@
       ["jobs.html", "Jobs", "Mitarbeit in der Waschstraße", "team", "arbeit bewerbung stelle karriere"]]],
     ["Kaufen", [
       ["#shop", "Programme und Preise", "5 Waschprogramme ab 12 €", "drop", "kosten unterboden wachs"],
-      ["gutschein-shop.html", "Gutschein", "Selbst zusammenstellen und verschenken", "gift", "geschenk rabatt whatsapp marken"],
+      ["gutschein-shop.html", "Gutschein", "Selbst zusammenstellen, als Vorschau", "gift", "geschenk rabatt whatsapp marken"],
       ["online-shop.html", "Online-Shop", "Vorschau auf den Online-Kauf", "cart", "wertkarte abo waschkarte"],
       ["angebote.html", "Beliebteste Programme", "Lotus, Superschaum, 5er-Waschkarte", "star", "angebot aktion"]]],
     ["Rechtliches", [
